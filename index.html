@@ -241,44 +241,88 @@ p{margin:0}
 <h2 style="font-size:36px">Experience</h2>
 </div>
 <div style="display:flex;flex-direction:column;gap:0;border-top:1px solid #E2E8F0">
-
-<div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:22px 0;border-bottom:1px solid #E2E8F0">
+<div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:26px 0;border-bottom:1px solid #E2E8F0">
 <div style="flex:0 0 200px;font-size:14px;color:#64748B">Jun 2021 – Present<br>San Diego, CA</div>
-<div style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:10px">
-<h3 style="font-size:19px">E2 Consulting Engineers · Client: SDG&amp;E</h3>
-<div style="display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.55">
-<p><strong style="color:#0B1220">Senior Analyst III / Team Lead, Business Optimization</strong> · Apr 2026 – Present. Analytics and workflow tools scheduling and dispatch leadership use to run operations.</p>
-<p><strong style="color:#0B1220">Senior Analyst III / Team Lead, Field Service Delivery</strong> · May 2023 – Mar 2026. The analytics leadership used to see where field work breaks down and fix it before a crew is sent.</p>
-<p><strong style="color:#0B1220">Senior Analyst III / Team Lead, Resource Forecasting</strong> · Apr 2022 – Apr 2023. The system of record for monthly crew allocation on capital work.</p>
-<p><strong style="color:#0B1220">Data Analyst, Resource Forecasting</strong> · Jun 2021 – Mar 2022. Visibility into capital jobs and crew capacity.</p>
+<div style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:18px">
+<h3 style="font-size:19px">E2 Consulting Engineers · Client: San Diego Gas &amp; Electric</h3>
+<div style="display:flex;flex-direction:column;gap:8px">
+<p style="font-size:15px"><strong style="color:#0B1220">Senior Analyst III / Team Lead, Business Optimization</strong> <span style="color:#64748B">· Apr 2026 – Present</span></p>
+<p style="font-size:14px;line-height:1.55;font-style:italic;color:#475569">Build the analytics and workflow tools scheduling and dispatch leadership use to run operations: where work and capacity sit, how jobs move from scheduling to completion, and the processes that keep crews coordinated across districts.</p>
+<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.55"><li>Built the Schedule &amp; Dispatch Operations Analytics Suite: five Power BI dashboards giving supervisors their first view of work across schedulers, dispatchers and districts since 2018. It is now their tool for staffing, workload distribution and overtime decisions across 6,000–7,000 jobs a month.</li><li>Aligned scheduling, dispatch, district and product leaders on one set of lifecycle KPIs (lead time, action time, cycle time, reschedules), and rolled a large work-order event log up to one row per job so current and historical numbers reconcile.</li><li>Showed that about 1 in 3 jobs is rescheduled at least once and that most of a job's cycle passes before first dispatch, shifting attention from field execution to upstream readiness.</li><li>Replaced a retired InfoPath application in two weeks as sole developer, keeping crew coordination running across 15 districts and 8 workgroups at 100–120 requests a week. Recognized with a client leadership award.</li><li>Building Map Maker Dispatch, a Power Apps request-to-completion workflow for Gas Operations with role-based access, a full audit trail and automated notifications (rolling out).</li></ul>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">KPI design</span><span class="chip">Power Apps</span><span class="chip">Smartsheet</span></div>
+</div><div style="display:flex;flex-direction:column;gap:8px">
+<p style="font-size:15px"><strong style="color:#0B1220">Senior Analyst III / Team Lead, Field Service Delivery Analytics</strong> <span style="color:#64748B">· May 2023 – Mar 2026</span></p>
+<p style="font-size:14px;line-height:1.55;font-style:italic;color:#475569">Built the analytics Field Service Delivery leadership used to run field operations: how work flows to crews, where it breaks down, and what to fix before a crew is sent.</p>
+<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.55"><li>Built revisit analytics on LLM-classified crew notes (Athena, Power BI) across about 12,000 revisits, turning free text into multi-reason categories. Product managers used it in director and VP reviews.</li><li>Found traffic-control availability behind about 1 in 4 revisits, which led directly to a Prerequisites dashboard that catches jobs that aren't ready before they reach a crew.</li><li>Traced a block of unusable AI-generated reasons to empty crew notes, turning a suspected model problem into a field-training fix, and co-defined the reason taxonomy with product managers.</li><li>Owned requirements, metrics and data model for the Prerequisites dashboard (thousands of open prerequisites tracked by validity window and expiry). It became supervisors' daily readiness tool.</li><li>Built Auto-Scheduling analytics, set CI/CD, data-validation and governance standards for BI releases, and mentored analysts on data modeling and query optimization.</li></ul>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">SQL</span><span class="chip">Power BI</span><span class="chip">AWS Athena</span><span class="chip">Data modeling</span><span class="chip">Text analytics</span></div>
+</div><div style="display:flex;flex-direction:column;gap:8px">
+<p style="font-size:15px"><strong style="color:#0B1220">Senior Analyst III / Team Lead, Resource Forecasting</strong> <span style="color:#64748B">· Apr 2022 – Apr 2023</span></p>
+<p style="font-size:14px;line-height:1.55;font-style:italic;color:#475569">Built the systems Resource Forecasting leadership used to plan and allocate crews for electric capital work: which jobs are ready, who will build them, and one trusted record of every assignment.</p>
+<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.55"><li>As sole developer, designed and built the system of record for the monthly Construction Allocation Process in about two months: 10 workgroup Smartsheets feed staging and transformation dataflows into Dataverse, keyed on job ID, with a Power Apps editor embedded in Power BI and DEV/PROD deployment through solutions. The hand-maintained Google Sheet tracker was retired.</li><li>Replaced hand-copying of about 60–70 jobs a cycle with analyst-triggered, duplicate-safe loads, so five project coordinators assigned crews and contractors live in the allocation meeting.</li><li>Led migration of 10+ reports to Power BI Service with Dataflows ETL and deployment pipelines.</li></ul>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">Dataverse</span><span class="chip">Power Apps</span><span class="chip">Power Automate</span><span class="chip">Dataflows</span></div>
+</div><div style="display:flex;flex-direction:column;gap:8px">
+<p style="font-size:15px"><strong style="color:#0B1220">Data Analyst, Resource Forecasting</strong> <span style="color:#64748B">· Jun 2021 – Mar 2022</span></p>
+<p style="font-size:14px;line-height:1.55;font-style:italic;color:#475569">Gave Resource Forecasting leadership and project coordinators visibility into capital jobs and crew capacity, from design through pre-construction.</p>
+<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.55"><li>Built crew-allocation analytics for capital jobs from design through pre-construction, bringing Smartsheet and enterprise data into Power BI for project coordinators.</li><li>Set up and managed the Power BI on-premises data gateway connecting on-premises sources to cloud reports.</li></ul>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">Power BI</span><span class="chip">Smartsheet</span></div>
 </div>
 </div>
-</div>
-
-<div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:22px 0;border-bottom:1px solid #E2E8F0">
+</div><div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:26px 0;border-bottom:1px solid #E2E8F0">
 <div style="flex:0 0 200px;font-size:14px;color:#64748B">Nov 2017 – May 2020<br>Phoenix, AZ</div>
-<div style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:6px">
-<h3 style="font-size:19px">Spear Education · Business Data Analyst</h3>
-<p style="font-size:14px;line-height:1.55">KPIs Finance and Sales ran on for five membership tiers; automated event profiling; traced an upstream defect that protected about $1M in revenue.</p>
+<div style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:18px">
+<h3 style="font-size:19px">Spear Education</h3>
+<div style="display:flex;flex-direction:column;gap:8px">
+<p style="font-size:15px"><strong style="color:#0B1220">Business Data Analyst</strong> <span style="color:#64748B">· Nov 2017 – May 2020</span></p>
+<p style="font-size:14px;line-height:1.55;font-style:italic;color:#475569">Finance, sales and customer analytics for a subscription continuing-education company with five membership tiers.</p>
+<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.55"><li>Defined and built the KPIs Finance and Sales ran on: new business and customer success for every tier, in counts and revenue, against both the board target and a stretch sales target, with retention adjusted for upgrades and downgrades.</li><li>Automated attendee profiling for about 90 events a year, cutting prep from 2.5–3 hours an event to under a minute, and added a forecast-vs-actual post-mortem so Sales could see which events converted.</li><li>Traced a revenue loss to a defect in an upstream system and worked with the data team to fix it, protecting about $1M in revenue.</li><li>Analyzed product-usage behavior and recommended go-to-market changes to Sales and Marketing.</li><li>Moved critical reports to Tableau Server, automated upstream data collection with Tableau Prep, and trained stakeholders on the reporting.</li></ul>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">SQL</span><span class="chip">Amazon Redshift</span><span class="chip">Tableau</span><span class="chip">NetSuite</span></div>
 </div>
 </div>
-
-<div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:22px 0;border-bottom:1px solid #E2E8F0">
+</div><div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:26px 0;border-bottom:1px solid #E2E8F0">
 <div style="flex:0 0 200px;font-size:14px;color:#64748B">May – Aug 2016<br>Austin, TX</div>
-<div style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:6px">
-<h3 style="font-size:19px">Rackspace (ObjectRocket) · Data Stores Intern, Business Operations</h3>
-<p style="font-size:14px;line-height:1.55">Three production Python pipelines on Zendesk APIs into PostgreSQL; matched about 92% of tickets to a product; dashboards for Business Operations and Support.</p>
-</div>
-</div>
+<div style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:18px">
+<h3 style="font-size:19px">Rackspace (ObjectRocket)</h3>
+<div style="display:flex;flex-direction:column;gap:8px">
+<p style="font-size:15px"><strong style="color:#0B1220">Data Stores Intern, Business Operations</strong> <span style="color:#64748B">· May 2016 – Aug 2016</span></p>
 
-<div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:22px 0;border-bottom:1px solid #E2E8F0">
-<div style="flex:0 0 200px;font-size:14px;color:#64748B">2011 – 2015</div>
-<div style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:6px">
-<h3 style="font-size:19px">Earlier roles</h3>
-<p style="font-size:14px;line-height:1.55">Ankur Yuva Chetna Shivir, Senior BI Analyst (first reporting system, 50+ reports automated) · derivIT Solutions, Technical Consultant · Tata Consultancy Services, Business / Data Analyst (credit-risk model, data warehouse).</p>
+<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.55"><li>Built three production Python clients (backfill, daily, weekly) on four Zendesk APIs into a PostgreSQL schema, measuring support burden for MongoDB, Redis and Elasticsearch.</li><li>Matched about 92% of tickets to a product with rule-based parsing, and reported the rest openly instead of guessing.</li><li>Built Chartio dashboards used by Business Operations and Support: resolution time adjusted for Zendesk's auto-close, effort per ticket, ticket-type and priority mix, and the share created by automated alerts.</li></ul>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">Python</span><span class="chip">PostgreSQL</span><span class="chip">APIs</span><span class="chip">Chartio</span></div>
 </div>
 </div>
+</div><div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:26px 0;border-bottom:1px solid #E2E8F0">
+<div style="flex:0 0 200px;font-size:14px;color:#64748B">Nov 2013 – Apr 2015<br>New Delhi, India</div>
+<div style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:18px">
+<h3 style="font-size:19px">Ankur Yuva Chetna Shivir</h3>
+<div style="display:flex;flex-direction:column;gap:8px">
+<p style="font-size:15px"><strong style="color:#0B1220">Senior Business Intelligence Analyst</strong> <span style="color:#64748B">· Nov 2013 – Apr 2015</span></p>
 
+<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.55"><li>Built the non-profit's first reporting system for girls' education and rural health programs, automating 50+ reports and saving about 20 hours a week.</li><li>Built statistical models to target education and health funding, and presented the findings to senior management.</li></ul>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">Tableau</span><span class="chip">Python</span><span class="chip">Statistical modeling</span></div>
+</div>
+</div>
+</div><div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:26px 0;border-bottom:1px solid #E2E8F0">
+<div style="flex:0 0 200px;font-size:14px;color:#64748B">Jul – Oct 2013<br>Tianjin, China</div>
+<div style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:18px">
+<h3 style="font-size:19px">derivIT Solutions</h3>
+<div style="display:flex;flex-direction:column;gap:8px">
+<p style="font-size:15px"><strong style="color:#0B1220">Technical Consultant</strong> <span style="color:#64748B">· Jul 2013 – Oct 2013</span></p>
+
+<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.55"><li>SQL and Tableau analysis that grew the client's pipeline of potential customers by 10%.</li><li>Trained and onboarded 10 junior analysts on Tableau.</li></ul>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">SQL</span><span class="chip">Tableau</span></div>
+</div>
+</div>
+</div><div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:26px 0;border-bottom:1px solid #E2E8F0">
+<div style="flex:0 0 200px;font-size:14px;color:#64748B">Jul 2011 – Jun 2013<br>Bangalore, India</div>
+<div style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:18px">
+<h3 style="font-size:19px">Tata Consultancy Services</h3>
+<div style="display:flex;flex-direction:column;gap:8px">
+<p style="font-size:15px"><strong style="color:#0B1220">Business Analyst / Data Analyst</strong> <span style="color:#64748B">· Jul 2011 – Jun 2013</span></p>
+
+<ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.55"><li>Built a logistic-regression credit-risk model on demographic and financial data to predict loan default.</li><li>Designed the SQL Server data warehouse (snowflake schema) behind enterprise Tableau reporting.</li><li>Ran requirements sessions and the full QA cycle, from test design through UAT, for enterprise implementations.</li></ul>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">SQL Server</span><span class="chip">Tableau</span><span class="chip">Regression</span></div>
+</div>
+</div>
+</div>
 </div>
 </div>
 </section>
@@ -302,20 +346,40 @@ p{margin:0}
 <div class="wrap" style="padding-top:72px;padding-bottom:72px;display:flex;flex-direction:column;gap:28px">
 <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px">
 <div style="display:flex;flex-direction:column;gap:8px"><div class="eyebrow">What colleagues say</div><h2 style="font-size:36px">Recommendations</h2></div>
-<a href="https://www.linkedin.com/in/rohitpuri1989/details/recommendations/" target="_blank" rel="noopener" style="font-size:14px;font-weight:600;min-height:44px;display:inline-flex;align-items:center">All 8 on LinkedIn →</a>
+<a href="https://www.linkedin.com/in/rohitpuri1989/details/recommendations/" target="_blank" rel="noopener" style="font-size:14px;font-weight:600;min-height:44px;display:inline-flex;align-items:center">View on LinkedIn →</a>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px">
 <figure class="card" style="margin:0">
-<blockquote style="margin:0;font-size:15px;line-height:1.6;color:#0B1220">"Rohit is a fantastic person to generate solutions for complex problems! We worked together briefly at SDG&amp;E under separate contracting agencies and he was a fantastic, friendly, and talented person."</blockquote>
-<figcaption style="font-size:13px"><strong style="color:#0B1220">Corey France</strong><br>Worked with Rohit at SDG&amp;E, 2026</figcaption>
+<blockquote style="margin:0;font-size:14px;line-height:1.6;color:#0B1220">"Rohit is a fantastic person to generate solutions for complex problems! We worked together briefly at SDG&amp;E under separate contracting agencies and he was a fantastic, friendly, and talented person."</blockquote>
+<figcaption style="font-size:13px;margin-top:auto"><strong style="color:#0B1220">Corey France</strong><br>Worked with Rohit on the same team · SDG&amp;E</figcaption>
 </figure>
 <figure class="card" style="margin:0">
-<blockquote style="margin:0;font-size:15px;line-height:1.6;color:#0B1220">"One of his key accomplishments at Spear was managing the daily and weekly sales metrics and KPIs and providing it to senior leadership on a regular cadence along with analysis."</blockquote>
-<figcaption style="font-size:13px"><strong style="color:#0B1220">Evan Thomas</strong><br>Director, Finance · Spear Education</figcaption>
+<blockquote style="margin:0;font-size:14px;line-height:1.6;color:#0B1220">"I have worked with Rohit for 2 years and came to rely on his professionalism, expertise and willingness to assist whatever the project required. Rohit is a solid and insightful BI and Data Analyst with sharp organizational skills, adept in executing complex, high-priority strategic initiatives offering careful attention to detail, and an ability to work with speed and accuracy. I know he will be a valuable asset to any organization."</blockquote>
+<figcaption style="font-size:13px;margin-top:auto"><strong style="color:#0B1220">Rick Strolic</strong><br>Financial Planning and Analysis Manager · Spear Education</figcaption>
 </figure>
 <figure class="card" style="margin:0">
-<blockquote style="margin:0;font-size:15px;line-height:1.6;color:#0B1220">"Rohit was able to identify some inconsistencies we had with the data sets we were using. This greatly improved our reporting and we began implementing his ideas into our daily outputs."</blockquote>
-<figcaption style="font-size:13px"><strong style="color:#0B1220">Ricky Lawson</strong><br>Rackspace (ObjectRocket)</figcaption>
+<blockquote style="margin:0;font-size:14px;line-height:1.6;color:#0B1220">"Rohit consistently provides high quality analysis on both operational and financial metrics. He's a top performer with any detail. One of his key accomplishments at Spear was managing the daily and weekly sales metrics and KPIs and providing it to senior leadership on a regular cadence along with analysis."</blockquote>
+<figcaption style="font-size:13px;margin-top:auto"><strong style="color:#0B1220">Evan Thomas</strong><br>Director, Finance · Spear Education</figcaption>
+</figure>
+<figure class="card" style="margin:0">
+<blockquote style="margin:0;font-size:14px;line-height:1.6;color:#0B1220">"I have had the distinct pleasure of working with Rohit for almost a year. He is a highly skilled and motivated individual who excels at accomplishing complex tasks to the satisfaction of all stakeholders. Rohit has been responsible for developing and maintaining the financial data for Spear Education, in addition to performance analyses, KPI development, and ad hoc reporting initiatives. Rohit always delivers the best product he can for our executive team, and he is a true joy to have in the office. I can highly recommend Rohit Puri for any company."</blockquote>
+<figcaption style="font-size:13px;margin-top:auto"><strong style="color:#0B1220">Dr. Jacob Decker</strong><br>Business Intelligence Manager · Spear Education</figcaption>
+</figure>
+<figure class="card" style="margin:0">
+<blockquote style="margin:0;font-size:14px;line-height:1.6;color:#0B1220">"Rohit is a motivated, hardworking individual. During his internship at ObjectRocket, he not only worked on tasked projects but was willing to go above and beyond and work on related projects. I found him resourceful, detail oriented and motivated to learn. I will highly recommend Rohit for any position being considered."</blockquote>
+<figcaption style="font-size:13px;margin-top:auto"><strong style="color:#0B1220">Gayathri Veale</strong><br>Staff Site Reliability Engineer · Rackspace (ObjectRocket)</figcaption>
+</figure>
+<figure class="card" style="margin:0">
+<blockquote style="margin:0;font-size:14px;line-height:1.6;color:#0B1220">"It was a pleasure working with Rohit while he interned at ObjectRocket in 2016. During this time, we worked together on multiple projects related to churn reporting. Rohit was able to identify some inconsistencies we had with the data sets we were using. This greatly improved our reporting and we began implementing his ideas into our daily outputs. Our whole churn reporting system would not be the same without him joining us last year. I highly recommend Rohit to anyone looking for a hard worker, who is detailed oriented and is ready to take on any challenge presented to him."</blockquote>
+<figcaption style="font-size:13px;margin-top:auto"><strong style="color:#0B1220">Ricky Lawson</strong><br>Rackspace (ObjectRocket)</figcaption>
+</figure>
+<figure class="card" style="margin:0">
+<blockquote style="margin:0;font-size:14px;line-height:1.6;color:#0B1220">"Rohit was in my team and I always remember him for his analytic skills. He is passionate in business analytics and perform his tasks with highest level of commitment. I strongly recommend him for his subject matter expertise and analysis. All the best Rohit."</blockquote>
+<figcaption style="font-size:13px;margin-top:auto"><strong style="color:#0B1220">Venkatesh Balasubramanian</strong><br>Director · Tata Consultancy Services</figcaption>
+</figure>
+<figure class="card" style="margin:0">
+<blockquote style="margin:0;font-size:14px;line-height:1.6;color:#0B1220">"Enthusiastic, quick learner, hard worker are the three qualities that comes to my mind when I think about Rohit. When Rohit joined my team, he did not have experience on Murex or capital markets. But he was able to learn quickly and started contributing to the team within very short period. He has good interpersonal skills. The quality I liked about him most is to learn things quickly and simultaneously put the knowledge into practice. Rohit would be a good asset to any team."</blockquote>
+<figcaption style="font-size:13px;margin-top:auto"><strong style="color:#0B1220">Arunsen Dubba</strong><br>Director · Tata Consultancy Services</figcaption>
 </figure>
 </div>
 </div>

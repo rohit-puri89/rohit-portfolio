@@ -3,7 +3,8 @@
 // Free models only, so requests cost $0 (OpenRouter's free tier allows about 50 requests a day).
 
 const PRIMARY_MODEL  = 'nvidia/nemotron-3-super-120b-a12b:free';
-const FALLBACK_MODEL = 'meta-llama/llama-3.3-70b-instruct:free';
+// OpenRouter's Free Models Router: picks any model that is currently free, and never a paid one.
+const FALLBACK_MODEL = 'openrouter/free';
 
 // Only the portfolio's own pages may use this function.
 const ALLOWED_HOSTS = ['rohitpuri.dataweld.dev', 'rohitpuri.netlify.app', 'localhost', '127.0.0.1'];
@@ -76,8 +77,8 @@ exports.handler = async (event) => {
   try {
     let res = await tryModel(PRIMARY_MODEL);
 
-    // Primary free model busy or unavailable: try the fallback once.
-    if (res.status === 429 || res.status === 503 || res.status === 404) {
+    // Primary free model busy, removed or no longer free: try the free router once.
+    if (!res.ok && res.status !== 401 && res.status !== 403) {
       res = await tryModel(FALLBACK_MODEL);
     }
 
