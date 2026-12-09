@@ -44,251 +44,26 @@
   }
   </script>
 
-  <!-- Fonts: preconnect first, then stylesheet -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#334155;background:#fff}
+a{color:#0E6A85;text-decoration:none}a:hover{color:#0B5167}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;color:#0B1220;margin:0}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#0E6A85}
+.card{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.chip{font-size:12px;padding:3px 9px;border-radius:999px;background:#EEF2F6;color:#334155}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#64748B;margin-right:6px}
+.num{font-family:'Space Grotesk',sans-serif;font-weight:700;color:#0B1220}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:600;font-size:15px}
+</style>
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #050818;
-      --bg2: #080d1f;
-      --surface: #0d1530;
-      --surface2: #111b3a;
-      --border: rgba(100, 160, 255, 0.12);
-      --primary: #6366f1;
-      --accent: #06b6d4;
-      --accent2: #a78bfa;
-      --green: #10b981;
-      --text: #e2e8f0;
-      --text-muted: #94a3b8;
-      --text-dim: #475569;
-      --glow: rgba(99, 102, 241, 0.4);
-      --glow-cyan: rgba(6, 182, 212, 0.35);
-      --font: 'Space Grotesk', sans-serif;
-      --mono: 'JetBrains Mono', monospace;
-    }
-    html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
-    a { color: inherit; text-decoration: none; }
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
-    ::selection { background: var(--primary); color: #fff; }
-
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-    .section { padding: 100px 0; }
-    .section-label { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
-    .section-label::before { content: ''; width: 30px; height: 1px; background: var(--accent); }
-    .section-title { font-size: clamp(28px, 4vw, 42px); font-weight: 700; color: #fff; margin-bottom: 16px; line-height: 1.15; letter-spacing: -0.5px; }
-    .section-title span { color: var(--accent); }
-    .section-subtitle { color: var(--text-muted); font-size: 17px; max-width: 560px; margin-bottom: 60px; }
-    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: 100px; font-size: 12px; font-weight: 500; border: 1px solid var(--border); background: rgba(99,102,241,0.08); color: var(--accent2); }
-    .badge.green { background: rgba(16,185,129,0.08); color: var(--green); border-color: rgba(16,185,129,0.2); }
-    .badge.cyan { background: rgba(6,182,212,0.08); color: var(--accent); border-color: rgba(6,182,212,0.2); }
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.25s; border: none; font-family: var(--font); }
-    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; box-shadow: 0 0 24px var(--glow); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 40px var(--glow); }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-
-    /* NAV */
-    nav { position: fixed; top: 0; width: 100%; z-index: 100; padding: 18px 0; transition: background 0.3s, backdrop-filter 0.3s; }
-    nav.scrolled { background: rgba(5,8,24,0.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
-    .nav-logo { font-family: var(--mono); font-size: 17px; font-weight: 500; color: #fff; }
-    .nav-logo span { color: var(--accent); }
-    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
-    .nav-links a { font-size: 14px; color: var(--text-muted); font-weight: 500; transition: color 0.2s; position: relative; }
-    .nav-links a:hover { color: #fff; }
-    .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--accent); transition: width 0.2s; }
-    .nav-links a:hover::after { width: 100%; }
-    .nav-cta { padding: 9px 22px; border-radius: 7px; font-size: 14px; font-weight: 600; background: var(--primary); color: #fff; transition: all 0.2s; }
-    .nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
-    .menu-btn { display: none; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: var(--text); cursor: pointer; font-size: 18px; }
-
-    /* HERO */
-    #hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; padding-top: 80px; }
-    #canvas-bg { position: absolute; inset: 0; z-index: 0; }
-    .hero-glow-1 { position: absolute; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(99,102,241,0.14) 0%, transparent 70%); top: -150px; right: -150px; pointer-events: none; }
-    .hero-glow-2 { position: absolute; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(6,182,212,0.1) 0%, transparent 70%); bottom: 0; left: -120px; pointer-events: none; }
-    .hero-content { position: relative; z-index: 2; max-width: 800px; }
-    .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 7px 18px; border-radius: 100px; background: rgba(6,182,212,0.07); border: 1px solid rgba(6,182,212,0.22); font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 28px; letter-spacing: 0.5px; }
-    .hero-eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
-    @keyframes pulse { 0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(16,185,129,0.5)} 50%{opacity:.8;box-shadow:0 0 0 6px rgba(16,185,129,0)} }
-    .hero-name { font-size: clamp(48px, 8vw, 84px); font-weight: 700; color: #fff; line-height: 1.05; margin-bottom: 16px; letter-spacing: -2px; }
-    .hero-name .gradient { background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .hero-typed { font-size: clamp(18px, 2.5vw, 26px); color: var(--text-muted); margin-bottom: 24px; min-height: 40px; font-weight: 400; }
-    .hero-typed .typed-cursor { color: var(--accent); }
-    .hero-desc { font-size: 17px; color: var(--text-muted); max-width: 600px; line-height: 1.8; margin-bottom: 42px; }
-    .hero-stats { display: flex; gap: 52px; margin-bottom: 44px; }
-    .stat-num { font-size: 36px; font-weight: 700; color: #fff; line-height: 1; font-family: var(--mono); }
-    .stat-num em { color: var(--accent); font-style: normal; }
-    .stat-lbl { font-size: 12px; color: var(--text-dim); margin-top: 5px; text-transform: uppercase; letter-spacing: 1px; }
-    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-    .hero-scroll { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 2; opacity: 0.45; }
-    .hero-scroll span { font-size: 10px; font-family: var(--mono); color: var(--text-dim); letter-spacing: 3px; }
-    .scroll-line { width: 1px; height: 50px; background: linear-gradient(to bottom, var(--accent), transparent); animation: scrl 2s ease-in-out infinite; }
-    @keyframes scrl { 0%{opacity:0;transform:scaleY(0);transform-origin:top} 50%{opacity:1;transform:scaleY(1);transform-origin:top} 100%{opacity:0;transform:scaleY(1);transform-origin:bottom} }
-
-    /* ABOUT */
-    #about { background: var(--bg2); }
-    .about-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: center; }
-    .about-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 36px; position: relative; overflow: hidden; }
-    .about-card::before { content:''; position:absolute; top:0;left:0;right:0; height:2px; background:linear-gradient(90deg,var(--primary),var(--accent)); }
-    .avatar { width: 90px; height: 90px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 34px; font-weight: 700; color: #fff; box-shadow: 0 0 30px var(--glow); }
-    .about-card-name { text-align: center; font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 4px; }
-    .about-card-role { text-align: center; font-size: 12px; color: var(--accent); font-family: var(--mono); margin-bottom: 24px; }
-    .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .meta-cell { background: rgba(255,255,255,0.025); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
-    .meta-lbl { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; font-family: var(--mono); }
-    .meta-val { font-size: 13px; color: var(--text); font-weight: 500; margin-top: 2px; }
-    .float-badge { position: absolute; background: rgba(13,21,48,0.92); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text); white-space: nowrap; backdrop-filter: blur(10px); }
-    .float-badge.b1 { top: -18px; right: -18px; animation: fl1 3s ease-in-out infinite; }
-    .float-badge.b2 { bottom: -18px; left: -18px; animation: fl2 3.5s ease-in-out infinite; }
-    @keyframes fl1 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
-    @keyframes fl2 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(9px)} }
-    .about-text p { color: var(--text-muted); font-size: 16px; line-height: 1.85; margin-bottom: 18px; }
-    .about-text p strong { color: var(--text); }
-    .highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
-    .hi { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text-muted); }
-    .hi-icon { width: 28px; height: 28px; border-radius: 6px; background: rgba(6,182,212,0.09); border: 1px solid rgba(6,182,212,0.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px; }
-
-    /* SKILLS */
-    #skills { background: var(--bg); }
-    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .sk-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 26px; transition: border-color 0.2s, transform 0.2s; position: relative; overflow: hidden; }
-    .sk-card:hover { border-color: var(--accent); transform: translateY(-4px); }
-    .sk-card::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(6,182,212,0.04),transparent); pointer-events:none; }
-    .sk-icon { font-size: 26px; margin-bottom: 10px; }
-    .sk-title { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 14px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
-    .tag { padding: 4px 11px; border-radius: 4px; font-size: 11px; font-family: var(--mono); font-weight: 500; background: rgba(99,102,241,0.09); border: 1px solid rgba(99,102,241,0.18); color: var(--accent2); transition: all 0.2s; cursor: default; }
-    .tag:hover { background: rgba(99,102,241,0.18); color: #fff; }
-    .tag.c { background: rgba(6,182,212,0.07); border-color: rgba(6,182,212,0.18); color: var(--accent); }
-    .tag.g { background: rgba(16,185,129,0.07); border-color: rgba(16,185,129,0.18); color: var(--green); }
-
-    /* EXPERIENCE */
-    #experience { background: var(--bg2); }
-    .timeline { position: relative; padding-left: 30px; }
-    .timeline::before { content:''; position:absolute; left:7px; top:10px; bottom:0; width:1px; background:linear-gradient(to bottom,var(--primary),transparent); }
-    .tl-item { position: relative; margin-bottom: 44px; }
-    .tl-item:last-child { margin-bottom: 0; }
-    .tl-dot { position: absolute; left: -26px; top: 10px; width: 14px; height: 14px; border-radius: 50%; background: var(--primary); border: 2px solid var(--bg2); box-shadow: 0 0 10px var(--glow); }
-    .tl-item.current .tl-dot { background: var(--accent); box-shadow: 0 0 10px var(--glow-cyan); animation: pglow 2s infinite; }
-    @keyframes pglow { 0%,100%{box-shadow:0 0 10px var(--glow-cyan)} 50%{box-shadow:0 0 22px var(--glow-cyan), 0 0 44px var(--glow-cyan)} }
-    .tl-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 26px 30px; transition: border-color 0.2s; }
-    .tl-card:hover { border-color: rgba(100,160,255,0.22); }
-    .tl-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 6px; gap: 16px; }
-    .tl-company { font-size: 17px; font-weight: 700; color: #fff; }
-    .tl-date { font-family: var(--mono); font-size: 11px; color: var(--text-dim); white-space: nowrap; padding-top: 4px; }
-    .tl-role { font-size: 13px; color: var(--accent); font-weight: 500; margin-bottom: 14px; font-family: var(--mono); }
-    .tl-context { font-size: 13px; color: var(--accent); font-style: italic; margin: 0 0 10px; line-height: 1.5; }
-    .tl-bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; }
-    .tl-bullets li { font-size: 14px; color: var(--text-muted); padding-left: 18px; position: relative; line-height: 1.65; }
-    .tl-bullets li::before { content:'▸'; position:absolute; left:0; color:var(--accent); font-size:10px; top:4px; }
-    .tl-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-    .tp { padding: 3px 9px; border-radius: 4px; font-size: 11px; font-family: var(--mono); background: rgba(255,255,255,0.03); border: 1px solid var(--border); color: var(--text-dim); }
-
-    /* PROJECTS */
-    #projects { background: var(--bg); }
-    .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-    .proj-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 30px; display: flex; flex-direction: column; gap: 14px; transition: all 0.3s; position: relative; overflow: hidden; }
-    .proj-card::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(99,102,241,0.05),transparent); opacity:0; transition:opacity 0.3s; }
-    .proj-card:hover { border-color: var(--primary); transform: translateY(-5px); box-shadow: 0 22px 60px rgba(0,0,0,0.45), 0 0 30px var(--glow); }
-    .proj-card:hover::before { opacity: 1; }
-    .proj-card.feat { grid-column: span 2; flex-direction: row; gap: 40px; align-items: flex-start; }
-    .proj-card.feat .proj-body { flex: 1; display: flex; flex-direction: column; gap: 14px; }
-    .proj-head { display: flex; align-items: flex-start; justify-content: space-between; }
-    .proj-icon { width: 50px; height: 50px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--accent)); display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 0 20px var(--glow); flex-shrink: 0; }
-    .proj-gh-link { display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px; border: 1px solid var(--border); border-radius: 7px; font-size: 12px; font-family: var(--mono); color: var(--text-muted); transition: all 0.2s; margin-top: 4px; }
-    .proj-gh-link:hover { border-color: var(--accent); color: var(--accent); }
-    .proj-name { font-size: 19px; font-weight: 700; color: #fff; }
-    .proj-desc { font-size: 14px; color: var(--text-muted); line-height: 1.75; }
-    .proj-metrics { display: flex; gap: 24px; }
-    .pm-val { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--accent); }
-    .pm-lbl { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
-    .proj-stack { display: flex; flex-wrap: wrap; gap: 6px; }
-    .proj-card.wide { grid-column: span 2; }
-    .cs-row { margin: 0 0 8px; }
-    .cs-row:last-child { margin-bottom: 0; }
-    .cs-lbl { display: inline-block; min-width: 64px; margin-right: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); }
-
-    /* CERTS */
-    #certifications { background: var(--bg2); }
-    .certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .cert-card { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 22px; display: flex; gap: 14px; align-items: flex-start; transition: all 0.2s; }
-    .cert-card:hover { border-color: rgba(99,102,241,0.35); transform: translateY(-3px); }
-    .cert-ico { width: 42px; height: 42px; border-radius: 10px; background: linear-gradient(135deg, rgba(99,102,241,0.18), rgba(6,182,212,0.18)); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0; }
-    .cert-name { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 4px; }
-    .cert-iss { font-size: 12px; color: var(--text-dim); font-family: var(--mono); }
-    .awards-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 52px; }
-    .award { display: flex; align-items: center; gap: 9px; padding: 11px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 100px; font-size: 13px; color: var(--text-muted); transition: all 0.2s; }
-    .award:hover { border-color: var(--accent2); color: var(--text); }
-
-    /* EDUCATION */
-    #education { background: var(--bg); }
-    .edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-    .edu-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 30px; position: relative; overflow: hidden; transition: all 0.2s; }
-    .edu-card:hover { border-color: var(--accent); transform: translateY(-4px); }
-    .edu-card::before { content:''; position:absolute; top:0;left:0;right:0; height:2px; background:linear-gradient(90deg,var(--primary),var(--accent)); }
-    .edu-deg { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 5px; }
-    .edu-field { font-size: 15px; color: var(--accent); margin-bottom: 6px; }
-    .edu-school { font-size: 14px; color: var(--text-muted); margin-bottom: 6px; }
-    .edu-yr { font-size: 12px; color: var(--text-dim); font-family: var(--mono); }
-
-    /* RECOMMENDATIONS */
-    #recommendations { background: var(--bg); }
-    .recs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-    .rec-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; transition: all 0.3s; position: relative; overflow: hidden; }
-    .rec-card::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(6,182,212,0.05),transparent); opacity:0; transition:opacity 0.3s; }
-    .rec-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 20px var(--glow-cyan); }
-    .rec-card:hover::before { opacity: 1; }
-    .rec-stars { font-size: 16px; letter-spacing: 2px; }
-    .rec-text { font-size: 14px; color: var(--text-muted); line-height: 1.8; margin: 8px 0; }
-    .rec-author { font-size: 15px; font-weight: 600; color: #fff; margin-top: 8px; }
-    .rec-title { font-size: 12px; color: var(--accent); margin-top: 4px; }
-    .rec-org { font-size: 11px; color: var(--text-dim); font-family: var(--mono); margin-top: 6px; letter-spacing: 0.5px; text-transform: uppercase; }
-
-    /* CONTACT */
-    #contact { background: var(--bg2); }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
-    .contact-item { display: flex; align-items: center; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--border); }
-    .contact-item:first-child { border-top: 1px solid var(--border); }
-    .ci-icon { width: 42px; height: 42px; border-radius: 10px; background: rgba(99,102,241,0.09); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
-    .ci-lbl { font-size: 11px; color: var(--text-dim); font-family: var(--mono); }
-    .ci-val { font-size: 14px; color: var(--text); font-weight: 500; transition: color 0.2s; }
-    .ci-val:hover { color: var(--accent); }
-    .contact-form { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 34px; }
-    .form-group { margin-bottom: 18px; }
-    .form-label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 7px; font-family: var(--mono); }
-    .form-input, .form-textarea { width: 100%; background: rgba(255,255,255,0.025); border: 1px solid var(--border); border-radius: 8px; padding: 11px 14px; color: var(--text); font-family: var(--font); font-size: 14px; transition: border-color 0.2s; outline: none; }
-    .form-input:focus, .form-textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99,102,241,0.1); }
-    .form-textarea { min-height: 110px; resize: vertical; }
-
-    /* FOOTER */
-    footer { background: var(--bg); border-top: 1px solid var(--border); padding: 36px 0; }
-    .foot-inner { display: flex; align-items: center; justify-content: space-between; }
-    .foot-copy { font-size: 13px; color: var(--text-dim); }
-    .foot-copy span { color: var(--accent); }
-    .socials { display: flex; gap: 10px; }
-    .soc { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 14px; transition: all 0.2s; font-family: var(--mono); font-weight: 700; }
-    .soc:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-
-    /* ANIMATIONS */
-    .fade-in { opacity: 0; transform: translateY(26px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .fade-in.visible { opacity: 1; transform: translateY(0); }
-
-    /* SKIP LINK (accessibility) */
-    .skip-link { position: absolute; top: -100px; left: 16px; padding: 9px 18px; background: var(--primary); color: #fff; border-radius: 7px; font-size: 14px; font-weight: 600; z-index: 99999; transition: top 0.2s; }
-    .skip-link:focus { top: 16px; outline: 3px solid var(--accent); }
-
-    /* REDUCED MOTION */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-    }
-
-    /* DIGITAL TWIN CHAT WIDGET */
+  :root{--bg:#fff;--surface:#fff;--surface2:#F1F5F9;--border:#E2E8F0;--primary:#0E6A85;--accent:#0E6A85;--green:#15803D;--text:#0B1220;--text-muted:#475569;--text-dim:#64748B;--glow:rgba(14,106,133,.25);--font:Inter,system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+/* DIGITAL TWIN CHAT WIDGET */
     #dt-btn { position: fixed; bottom: 28px; right: 28px; z-index: 9999; width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 24px var(--glow), 0 0 40px rgba(6,182,212,0.2); transition: transform 0.3s, box-shadow 0.3s; font-size: 26px; }
     #dt-btn:hover { transform: scale(1.1); box-shadow: 0 8px 40px var(--glow), 0 0 60px rgba(6,182,212,0.3); }
     #dt-btn .dt-notif { position: absolute; top: 2px; right: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--green); border: 2px solid var(--bg); animation: pulse 2s infinite; }
@@ -335,817 +110,250 @@
     .dt-send:disabled { opacity: 0.45; cursor: not-allowed; }
     @media (max-width: 480px) { #dt-panel { bottom: 94px; right: 12px; width: calc(100vw - 24px); } #dt-btn { bottom: 18px; right: 18px; } }
 
-    /* RESPONSIVE */
-    @media (max-width: 900px) {
-      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
-      .skills-grid { grid-template-columns: repeat(2, 1fr); }
-      .proj-grid { grid-template-columns: 1fr; }
-      .proj-card.feat { grid-column: span 1; flex-direction: column; gap: 20px; }
-      .proj-card.wide { grid-column: span 1; }
-      .certs-grid { grid-template-columns: repeat(2, 1fr); }
-      .edu-grid { grid-template-columns: 1fr; }
-      .nav-cta { display: none; }
-      .nav-links { display: none; }
-      .menu-btn { display: block; }
-      .hero-stats { gap: 28px; }
-      /* Class-based hamburger open state */
-      #navbar.nav-open .nav-links { display: flex; flex-direction: column; position: absolute; top: 65px; left: 0; right: 0; background: rgba(5,8,24,0.97); padding: 16px 24px; gap: 20px; z-index: 99; border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); }
-    }
-    @media (max-width: 600px) {
-      .skills-grid, .certs-grid { grid-template-columns: 1fr; }
-      .stat-num { font-size: 28px; }
-      .foot-inner { flex-direction: column; gap: 20px; text-align: center; }
-      .float-badge { display: none; }
-    }
+    .dt-head-name{color:#0B1220!important}.dt-close:hover{color:#0B1220!important;border-color:#94A3B8!important}
+#dt-btn{font-size:0}#dt-btn svg{width:26px;height:26px}
+@media (max-width:640px){.wrap{padding-left:20px!important;padding-right:20px!important}h1{font-size:44px!important}header nav a:not(.btn){display:none}}
+.dt-head{background:#F8FAFC!important}.dt-head-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skip-link{position:absolute;top:-100px;left:16px;padding:9px 18px;background:#0B1220;color:#fff;border-radius:7px;z-index:99999}.skip-link:focus{top:16px}
+
   </style>
 </head>
 <body>
+<a href="#work" class="skip-link">Skip to content</a>
+<div style="width:100%;background:#fff">
 
-<!-- SKIP TO CONTENT (keyboard accessibility) -->
-<a href="#about" class="skip-link">Skip to content</a>
-
-<!-- NAV -->
-<nav id="navbar">
-  <div class="container nav-inner">
-    <a href="#" class="nav-logo">//<span>rohit</span>.puri</a>
-    <ul class="nav-links" id="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#recommendations">Recommendations</a></li>
-      <li><a href="#certifications">Certs</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <a href="mailto:rohit.puri89@outlook.com" class="nav-cta">Let's Connect</a>
-    <button class="menu-btn" id="menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
-  </div>
+<header style="border-bottom:1px solid #E2E8F0;position:sticky;top:0;background:#ffffffee;z-index:2">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:64px">
+<a href="#top" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:#0B1220">Rohit Puri</a>
+<nav style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-size:14px;font-weight:500">
+<a href="#work" style="color:#334155">Work</a>
+<a href="#experience" style="color:#334155">Experience</a>
+<a href="#skills" style="color:#334155">Skills</a>
+<a href="#recs" style="color:#334155">Recommendations</a>
+<a href="#contact" class="btn" style="background:#0B1220;color:#fff;min-height:40px">Contact</a>
 </nav>
+</div>
+</header>
 
-<!-- HERO -->
-<section id="hero">
-  <canvas id="canvas-bg"></canvas>
-  <div class="hero-glow-1"></div>
-  <div class="hero-glow-2"></div>
-  <div class="container">
-    <div class="hero-content">
-      <div class="hero-eyebrow">
-        <span class="dot"></span>
-        Open to Staff &amp; Senior Analytics Roles &nbsp;·&nbsp; San Diego, CA
-      </div>
-      <h1 class="hero-name">
-        Rohit <span class="gradient">Puri</span>
-      </h1>
-      <div class="hero-typed">
-        <span id="typed"></span>
-      </div>
-      <p class="hero-desc">
-        Senior Analytics Lead with 12+ years in business, product and operations analytics. I build the metrics,
-        data products and workflow tools that operations and business teams run on, and turn what they show into
-        decisions leaders act on.
-      </p>
-      <div class="hero-stats">
-        <div>
-          <div class="stat-num">12<em>+</em></div>
-          <div class="stat-lbl">Years in Analytics</div>
-        </div>
-        <div>
-          <div class="stat-num">6<em>K+</em></div>
-          <div class="stat-lbl">Jobs a Month in My Dashboards</div>
-        </div>
-        <div>
-          <div class="stat-num">15</div>
-          <div class="stat-lbl">Districts on Tools I Built</div>
-        </div>
-        <div>
-          <div class="stat-num">2<em> wks</em></div>
-          <div class="stat-lbl">To Replace a Retired App</div>
-        </div>
-      </div>
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">
-          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
-          View Selected Work
-        </a>
-        <a href="mailto:rohit.puri89@outlook.com" class="btn btn-outline">
-          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
-          Get In Touch
-        </a>
-        <a href="https://www.linkedin.com/in/rohitpuri1989" target="_blank" rel="noopener" class="btn btn-outline">
-          <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-          LinkedIn
-        </a>
-        <a href="assets/Rohit_Puri_Resume.pdf" download="Rohit_Puri_Resume.pdf" class="btn btn-outline">
-          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download Resume
-        </a>
-      </div>
-    </div>
-  </div>
-  <div class="hero-scroll">
-    <span>SCROLL</span>
-    <div class="scroll-line"></div>
-  </div>
+<section id="top" class="wrap" style="padding-top:72px;padding-bottom:56px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div class="eyebrow">Open to Staff &amp; Senior analytics roles · San Diego, CA</div>
+<h1 style="font-size:56px;line-height:1.05;letter-spacing:-.02em">Rohit Puri</h1>
+<p style="font-family:'Space Grotesk',sans-serif;font-size:24px;line-height:1.3;color:#0B1220;font-weight:500">Senior Analytics Lead · Business, product &amp; operations analytics</p>
+<p style="font-size:17px;line-height:1.65;max-width:600px">I build the metrics, data products and workflow tools that operations and business teams run on, and turn what they show into decisions leaders act on. 12+ years across utility operations, subscription SaaS, managed cloud and enterprise consulting.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:4px">
+<a href="#work" class="btn" style="background:#0E6A85;color:#fff">View case studies</a>
+<a href="assets/Rohit_Puri_Resume.pdf" download="Rohit_Puri_Resume.pdf" class="btn" style="border:1px solid #CBD5E1;color:#0B1220">Download resume</a>
+<a href="https://www.linkedin.com/in/rohitpuri1989" target="_blank" rel="noopener" class="btn" style="border:1px solid #CBD5E1;color:#0B1220">LinkedIn</a>
+</div>
+</div>
+<div style="flex:1 1 320px;display:flex;justify-content:center">
+<div style="position:relative;width:100%;max-width:380px;aspect-ratio:4 / 5;border-radius:16px;background:#EEF2F6;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:64px;font-weight:700;color:#94A3B8">
+<img src="assets/headshot.jpg" alt="Rohit Puri" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block" onerror="this.remove()">
+<span aria-hidden="true">RP</span>
+</div>
+</div>
 </section>
 
-<!-- ABOUT -->
-<section id="about" class="section">
-  <div class="container">
-    <div class="about-grid">
-      <div class="about-visual fade-in" style="position:relative">
-        <div class="about-card">
-          <div class="avatar">RP</div>
-          <div class="about-card-name">Rohit Puri</div>
-          <div class="about-card-role">// Senior Analytics Lead</div>
-          <div class="meta-grid">
-            <div class="meta-cell">
-              <div class="meta-lbl">Location</div>
-              <div class="meta-val">San Diego, CA</div>
-            </div>
-            <div class="meta-cell">
-              <div class="meta-lbl">Status</div>
-              <div class="meta-val" style="color:var(--green)">● Open to Work</div>
-            </div>
-            <div class="meta-cell">
-              <div class="meta-lbl">Education</div>
-              <div class="meta-val">MS · UT Dallas</div>
-            </div>
-            <div class="meta-cell">
-              <div class="meta-lbl">Languages</div>
-              <div class="meta-val">English · Hindi</div>
-            </div>
-          </div>
-        </div>
-        <div class="float-badge b1">🏆 Client Leadership Award</div>
-        <div class="float-badge b2">📊 Tableau Certified</div>
-      </div>
-      <div class="about-text fade-in">
-        <div class="section-label">Who I Am</div>
-        <h2 class="section-title">Turning <span>Data</span> Into Decisions</h2>
-        <p>
-          I build the <strong>metrics, data products and workflow tools</strong> that operations and business teams run on, and I connect what they show into decisions leaders act on.
-        </p>
-        <p>
-          For the past five years I've built analytics for field operations at <strong>San Diego Gas &amp; Electric through E2 Consulting</strong>, as a senior analyst and team lead: workload and lifecycle dashboards for scheduling and dispatch, analytics on AI-classified crew notes, and Power Platform systems that replaced manual trackers. Before that, I built finance, sales and customer analytics for a subscription education company, production data pipelines at Rackspace, and risk and segmentation models at Tata Consultancy Services.
-        </p>
-        <p>
-          How I work: define the metric and its grain before building the dashboard, make data quality visible instead of hiding it, and bring the business into the design early.
-        </p>
-        <div class="highlights">
-          <div class="hi"><div class="hi-icon">🎯</div>Metrics &amp; KPI Design</div>
-          <div class="hi"><div class="hi-icon">📈</div>Operations &amp; Product Analytics</div>
-          <div class="hi"><div class="hi-icon">🏗</div>Data Modeling &amp; Pipelines</div>
-          <div class="hi"><div class="hi-icon">⚙️</div>Power Platform Solutions</div>
-          <div class="hi"><div class="hi-icon">🧠</div>Applied AI (LLM text, RAG)</div>
-          <div class="hi"><div class="hi-icon">🤝</div>Leadership Readouts</div>
-        </div>
-      </div>
-    </div>
-  </div>
+<section style="border-top:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0;background:#F8FAFC">
+<div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 36px;padding-top:20px;padding-bottom:20px;font-size:14px">
+<span class="lbl">Selected experience</span>
+<span style="font-weight:600;color:#0B1220">San Diego Gas &amp; Electric (via E2 Consulting Engineers)</span>
+<span style="font-weight:600;color:#0B1220">Spear Education</span>
+<span style="font-weight:600;color:#0B1220">Rackspace</span>
+</div>
 </section>
 
-<!-- SKILLS -->
-<section id="skills" class="section">
-  <div class="container">
-    <div class="fade-in">
-      <div class="section-label">Toolkit</div>
-      <h2 class="section-title">Skills &amp; <span>Tech Stack</span></h2>
-      <p class="section-subtitle">The tools behind the work below, from SQL and data models to dashboards, workflow apps and applied AI.</p>
-    </div>
-    <div class="skills-grid">
-      <div class="sk-card fade-in">
-        <div class="sk-icon">🎯</div>
-        <div class="sk-title">Analytics &amp; Metrics</div>
-        <div class="tags">
-          <span class="tag g">KPI Design</span><span class="tag g">Operations Analytics</span><span class="tag g">Root Cause Analysis</span>
-          <span class="tag g">Forecasting</span><span class="tag g">Segmentation</span><span class="tag g">Funnel &amp; Conversion</span><span class="tag g">Regression</span>
-        </div>
-      </div>
-      <div class="sk-card fade-in">
-        <div class="sk-icon">💾</div>
-        <div class="sk-title">Data &amp; Cloud</div>
-        <div class="tags">
-          <span class="tag c">SQL</span><span class="tag c">PostgreSQL</span><span class="tag c">Amazon Redshift</span>
-          <span class="tag c">AWS Athena</span><span class="tag c">SQL Server</span><span class="tag c">Dataverse</span><span class="tag c">Azure</span>
-        </div>
-      </div>
-      <div class="sk-card fade-in">
-        <div class="sk-icon">🐍</div>
-        <div class="sk-title">Programming</div>
-        <div class="tags">
-          <span class="tag g">Python</span><span class="tag g">R</span><span class="tag g">Pandas</span>
-          <span class="tag g">NumPy</span><span class="tag g">Scikit-Learn</span><span class="tag g">DAX</span><span class="tag g">Power Query</span>
-        </div>
-      </div>
-      <div class="sk-card fade-in">
-        <div class="sk-icon">📊</div>
-        <div class="sk-title">BI &amp; Visualization</div>
-        <div class="tags">
-          <span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">Tableau Prep</span>
-          <span class="tag">Chartio</span><span class="tag">Data Storytelling</span>
-        </div>
-      </div>
-      <div class="sk-card fade-in">
-        <div class="sk-icon">⚙️</div>
-        <div class="sk-title">Power Platform &amp; Workflow</div>
-        <div class="tags">
-          <span class="tag">Power Apps</span><span class="tag">Power Automate</span><span class="tag">Dataflows</span>
-          <span class="tag">Solutions (DEV → PROD)</span><span class="tag">SharePoint</span><span class="tag">Smartsheet</span>
-        </div>
-      </div>
-      <div class="sk-card fade-in">
-        <div class="sk-icon">🤖</div>
-        <div class="sk-title">Applied AI</div>
-        <div class="tags">
-          <span class="tag c">LLM Text Analytics</span><span class="tag c">RAG</span><span class="tag c">pgvector</span>
-          <span class="tag c">OpenAI</span><span class="tag c">ElevenLabs</span><span class="tag c">n8n</span>
-        </div>
-      </div>
-    </div>
-  </div>
+<section id="work" class="wrap" style="padding-top:72px;padding-bottom:72px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div class="eyebrow">Selected work</div>
+<h2 style="font-size:36px">Case studies</h2>
+<p style="font-size:16px;max-width:640px">Real work for real teams. Client figures are rounded.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px">
+
+<article class="card">
+<span class="chip" style="align-self:flex-start;background:#E6F2F6;color:#0B5167">Operations · BI</span>
+<h3 style="font-size:20px">Schedule &amp; Dispatch Analytics Suite</h3>
+<p style="font-size:14px;line-height:1.55"><span class="lbl">Problem</span>Since 2018, no view of how 6–7K jobs a month spread across schedulers, dispatchers and districts.</p>
+<p style="font-size:14px;line-height:1.55"><span class="lbl">Built</span>Five Power BI dashboards on a work-order event log rolled up to one row per job, with agreed lifecycle KPIs.</p>
+<p style="font-size:14px;line-height:1.55"><span class="lbl">Result</span>Supervisors' tool for staffing, overtime and allocation; showed 1 in 3 jobs is rescheduled.</p>
+<div style="display:flex;gap:20px;padding-top:4px"><div><div class="num" style="font-size:20px">5</div><div style="font-size:12px;color:#64748B">dashboards</div></div><div><div class="num" style="font-size:20px">6–7K</div><div style="font-size:12px;color:#64748B">jobs / month</div></div><div><div class="num" style="font-size:20px">1 in 3</div><div style="font-size:12px;color:#64748B">rescheduled</div></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Data modeling</span></div>
+</article>
+
+<article class="card">
+<span class="chip" style="align-self:flex-start;background:#E6F2F6;color:#0B5167">Applied AI · Operations</span>
+<h3 style="font-size:20px">Field Revisits → Prerequisites</h3>
+<p style="font-size:14px;line-height:1.55"><span class="lbl">Problem</span>About 12,000 field visits needed a return trip; the reasons sat in crews' free-text notes.</p>
+<p style="font-size:14px;line-height:1.55"><span class="lbl">Built</span>Analytics on LLM-classified reasons at the right grain, then a dashboard flagging unready jobs before dispatch.</p>
+<p style="font-size:14px;line-height:1.55"><span class="lbl">Result</span>Used in director and VP reviews; traffic control on 1 in 4 revisits became the first fix upstream.</p>
+<div style="display:flex;gap:20px;padding-top:4px"><div><div class="num" style="font-size:20px">~12K</div><div style="font-size:12px;color:#64748B">revisits analyzed</div></div><div><div class="num" style="font-size:20px">1 in 4</div><div style="font-size:12px;color:#64748B">one root cause</div></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">AWS Athena</span><span class="chip">Power BI</span><span class="chip">LLM text</span></div>
+</article>
+
+<article class="card">
+<span class="chip" style="align-self:flex-start;background:#FDF0E6;color:#8A3B0B">Continuity · Speed</span>
+<h3 style="font-size:20px">Prearranged Work: two-week rebuild</h3>
+<p style="font-size:14px;line-height:1.55"><span class="lbl">Problem</span>A retired InfoPath app took down crew coordination for 15 districts and 100–120 requests a week.</p>
+<p style="font-size:14px;line-height:1.55"><span class="lbl">Built</span>As sole developer, a Smartsheet replacement: data model in a day, full build in a week, tested with dispatchers.</p>
+<p style="font-size:14px;line-height:1.55"><span class="lbl">Result</span>Live in two weeks across every district; client leadership award.</p>
+<div style="display:flex;gap:20px;padding-top:4px"><div><div class="num" style="font-size:20px">2 wks</div><div style="font-size:12px;color:#64748B">to go live</div></div><div><div class="num" style="font-size:20px">15</div><div style="font-size:12px;color:#64748B">districts</div></div><div><div class="num" style="font-size:20px">100+</div><div style="font-size:12px;color:#64748B">requests / week</div></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">Smartsheet</span><span class="chip">Workflows</span><span class="chip">Process design</span></div>
+</article>
+
+<article class="card">
+<span class="chip" style="align-self:flex-start;background:#E6F2F6;color:#0B5167">Power Platform · Data</span>
+<h3 style="font-size:20px">Crew Allocation System of Record</h3>
+<p style="font-size:14px;line-height:1.55"><span class="lbl">Problem</span>Coordinators hand-copied capital jobs from 10 Smartsheets into a mismatched Google Sheet every month.</p>
+<p style="font-size:14px;line-height:1.55"><span class="lbl">Built</span>As sole developer: Dataverse, staged dataflows keyed on job ID, Power Apps inside Power BI, DEV/PROD solutions.</p>
+<p style="font-size:14px;line-height:1.55"><span class="lbl">Result</span>Google Sheet retired; crews assigned live in the allocation meeting.</p>
+<div style="display:flex;gap:20px;padding-top:4px"><div><div class="num" style="font-size:20px">10</div><div style="font-size:12px;color:#64748B">intake sheets</div></div><div><div class="num" style="font-size:20px">~2 mo</div><div style="font-size:12px;color:#64748B">POC to live</div></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">Dataverse</span><span class="chip">Power Apps</span><span class="chip">Dataflows</span></div>
+</article>
+
+<article class="card">
+<span class="chip" style="align-self:flex-start;background:#EEEAFB;color:#4C3A9E">Subscription · Sales</span>
+<h3 style="font-size:20px">Subscription KPIs &amp; Event Conversion</h3>
+<p style="font-size:14px;line-height:1.55"><span class="lbl">Problem</span>Members moved across five tiers, and ~90 events a year each needed hours of manual attendee prep.</p>
+<p style="font-size:14px;line-height:1.55"><span class="lbl">Built</span>Tier-level KPIs with retention adjusted for upgrades and downgrades; automated profiling with forecast vs. actual.</p>
+<p style="font-size:14px;line-height:1.55"><span class="lbl">Result</span>One version of bookings and retention against targets; event prep cut to under a minute.</p>
+<div style="display:flex;gap:20px;padding-top:4px"><div><div class="num" style="font-size:20px">5</div><div style="font-size:12px;color:#64748B">tiers</div></div><div><div class="num" style="font-size:20px">~90</div><div style="font-size:12px;color:#64748B">events / year</div></div><div><div class="num" style="font-size:20px">&lt;1 min</div><div style="font-size:12px;color:#64748B">prep / event</div></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip">SQL</span><span class="chip">Redshift</span><span class="chip">Tableau</span></div>
+</article>
+
+<article class="card" style="background:#0B1220;border-color:#0B1220;color:#CBD5E1">
+<span class="chip" style="align-self:flex-start;background:#1E293B;color:#7DD3E8">Side project · AI · Voice</span>
+<h3 style="font-size:20px;color:#fff">GridPulse: AI voice support</h3>
+<p style="font-size:14px;line-height:1.55">Voice-first support for utility customers: an ElevenLabs agent routes calls through n8n to PostgreSQL for account queries and a pgvector RAG engine for SOPs, with 2-factor auth, intent classification and auto-escalation.</p>
+<div style="display:flex;gap:20px;padding-top:4px"><div><div class="num" style="font-size:20px;color:#fff">6</div><div style="font-size:12px;color:#94A3B8">n8n workflows</div></div><div><div class="num" style="font-size:20px;color:#fff">RAG</div><div style="font-size:12px;color:#94A3B8">pgvector search</div></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip" style="background:#1E293B;color:#CBD5E1">ElevenLabs</span><span class="chip" style="background:#1E293B;color:#CBD5E1">n8n</span><span class="chip" style="background:#1E293B;color:#CBD5E1">pgvector</span></div>
+<a href="https://github.com/rohit-puri89/gridpulse-voice-agent" target="_blank" rel="noopener" style="color:#7DD3E8;font-size:14px;font-weight:600;min-height:44px;display:inline-flex;align-items:center">View on GitHub →</a>
+</article>
+
+</div>
 </section>
 
-<!-- EXPERIENCE -->
-<section id="experience" class="section">
-  <div class="container">
-    <div class="fade-in">
-      <div class="section-label">Career Journey</div>
-      <h2 class="section-title">Work <span>Experience</span></h2>
-      <p class="section-subtitle">12+ years across utility operations, subscription SaaS, managed cloud, non-profit and enterprise consulting.</p>
-    </div>
-    <div class="timeline fade-in">
+<section id="experience" style="background:#F8FAFC;border-top:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0">
+<div class="wrap" style="padding-top:72px;padding-bottom:72px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div class="eyebrow">Career</div>
+<h2 style="font-size:36px">Experience</h2>
+</div>
+<div style="display:flex;flex-direction:column;gap:0;border-top:1px solid #E2E8F0">
 
-      <div class="tl-item current">
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-head">
-            <div>
-              <div class="tl-company">E2 Consulting Engineers, Inc. · Client: SDG&amp;E</div>
-              <div class="tl-role">Senior Analyst III / Team Lead, Business Optimization</div>
-            </div>
-            <div class="tl-date">Apr 2026 – Present · San Diego, CA</div>
-          </div>
-          <p class="tl-context">Build the analytics and workflow tools scheduling and dispatch leadership use to run operations: where work and capacity sit, how jobs move from scheduling to completion, and the processes that keep crews coordinated across districts.</p>
-          <ul class="tl-bullets">
-            <li>Built the Schedule &amp; Dispatch Operations Analytics Suite: five Power BI dashboards giving supervisors their first view of work across schedulers, dispatchers and districts since 2018. It is now their tool for staffing, workload distribution and overtime decisions across 6,000–7,000 jobs a month.</li>
-            <li>Aligned scheduling, dispatch, district and product leaders on one set of lifecycle KPIs (lead time, action time, cycle time, reschedules), and rolled a large work-order event log up to one row per job so current and historical numbers reconcile.</li>
-            <li>Showed that about 1 in 3 jobs is rescheduled at least once and that most of a job's cycle passes before first dispatch, shifting attention from field execution to upstream readiness.</li>
-            <li>Replaced a retired InfoPath application in two weeks as sole developer, keeping crew coordination running across 15 districts and 8 workgroups at 100–120 requests a week. Recognized with a client leadership award.</li>
-            <li>Building Map Maker Dispatch, a Power Apps request-to-completion workflow for Gas Operations with role-based access, a full audit trail and automated notifications (rolling out).</li>
-          </ul>
-          <div class="tl-tech">
-            <span class="tp">Power BI</span><span class="tp">DAX</span><span class="tp">KPI Design</span><span class="tp">Power Apps</span><span class="tp">Smartsheet</span>
-          </div>
-        </div>
-      </div>
+<div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:22px 0;border-bottom:1px solid #E2E8F0">
+<div style="flex:0 0 200px;font-size:14px;color:#64748B">Jun 2021 – Present<br>San Diego, CA</div>
+<div style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<h3 style="font-size:19px">E2 Consulting Engineers · Client: SDG&amp;E</h3>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.55">
+<p><strong style="color:#0B1220">Senior Analyst III / Team Lead, Business Optimization</strong> · Apr 2026 – Present. Analytics and workflow tools scheduling and dispatch leadership use to run operations.</p>
+<p><strong style="color:#0B1220">Senior Analyst III / Team Lead, Field Service Delivery</strong> · May 2023 – Mar 2026. The analytics leadership used to see where field work breaks down and fix it before a crew is sent.</p>
+<p><strong style="color:#0B1220">Senior Analyst III / Team Lead, Resource Forecasting</strong> · Apr 2022 – Apr 2023. The system of record for monthly crew allocation on capital work.</p>
+<p><strong style="color:#0B1220">Data Analyst, Resource Forecasting</strong> · Jun 2021 – Mar 2022. Visibility into capital jobs and crew capacity.</p>
+</div>
+</div>
+</div>
 
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-head">
-            <div>
-              <div class="tl-company">E2 Consulting Engineers, Inc. · Client: SDG&amp;E</div>
-              <div class="tl-role">Senior Analyst III / Team Lead, Field Service Delivery Analytics</div>
-            </div>
-            <div class="tl-date">May 2023 – Mar 2026 · San Diego, CA</div>
-          </div>
-          <p class="tl-context">Built the analytics Field Service Delivery leadership used to run field operations: how work flows to crews, where it breaks down, and what to fix before a crew is sent.</p>
-          <ul class="tl-bullets">
-            <li>Built revisit analytics on LLM-classified crew notes (Athena, Power BI) across about 12,000 revisits, turning free text into multi-reason categories. Product managers used it in director and VP reviews.</li>
-            <li>Found traffic-control availability behind about 1 in 4 revisits, which led directly to a Prerequisites dashboard that catches jobs that aren't ready before they reach a crew.</li>
-            <li>Traced a block of unusable AI-generated reasons to empty crew notes, turning a suspected model problem into a field-training fix, and co-defined the reason taxonomy with product managers.</li>
-            <li>Owned requirements, metrics and data model for the Prerequisites dashboard (thousands of open prerequisites tracked by validity window and expiry). It became supervisors' daily readiness tool.</li>
-            <li>Built Auto-Scheduling analytics, set CI/CD, data-validation and governance standards for BI releases, and mentored analysts on data modeling and query optimization.</li>
-          </ul>
-          <div class="tl-tech">
-            <span class="tp">SQL</span><span class="tp">Power BI</span><span class="tp">AWS Athena</span><span class="tp">Data Modeling</span><span class="tp">Text Analytics</span>
-          </div>
-        </div>
-      </div>
+<div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:22px 0;border-bottom:1px solid #E2E8F0">
+<div style="flex:0 0 200px;font-size:14px;color:#64748B">Nov 2017 – May 2020<br>Phoenix, AZ</div>
+<div style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:6px">
+<h3 style="font-size:19px">Spear Education · Business Data Analyst</h3>
+<p style="font-size:14px;line-height:1.55">KPIs Finance and Sales ran on for five membership tiers; automated event profiling; traced an upstream defect that protected about $1M in revenue.</p>
+</div>
+</div>
 
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-head">
-            <div>
-              <div class="tl-company">E2 Consulting Engineers, Inc. · Client: SDG&amp;E</div>
-              <div class="tl-role">Senior Analyst III / Team Lead, Resource Forecasting</div>
-            </div>
-            <div class="tl-date">Apr 2022 – Apr 2023 · San Diego, CA</div>
-          </div>
-          <p class="tl-context">Built the systems Resource Forecasting leadership used to plan and allocate crews for electric capital work: which jobs are ready, who will build them, and one trusted record of every assignment.</p>
-          <ul class="tl-bullets">
-            <li>As sole developer, designed and built the system of record for the monthly Construction Allocation Process in about two months: 10 workgroup Smartsheets feed staging and transformation dataflows into Dataverse, keyed on job ID, with a Power Apps editor embedded in Power BI and DEV/PROD deployment through solutions. The hand-maintained Google Sheet tracker was retired.</li>
-            <li>Replaced hand-copying of about 60–70 jobs a cycle with analyst-triggered, duplicate-safe loads, so five project coordinators assigned crews and contractors live in the allocation meeting.</li>
-            <li>Led migration of 10+ reports to Power BI Service with Dataflows ETL and deployment pipelines.</li>
-          </ul>
-          <div class="tl-tech">
-            <span class="tp">Dataverse</span><span class="tp">Power Apps</span><span class="tp">Power Automate</span><span class="tp">Dataflows</span><span class="tp">Power BI</span>
-          </div>
-        </div>
-      </div>
+<div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:22px 0;border-bottom:1px solid #E2E8F0">
+<div style="flex:0 0 200px;font-size:14px;color:#64748B">May – Aug 2016<br>Austin, TX</div>
+<div style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:6px">
+<h3 style="font-size:19px">Rackspace (ObjectRocket) · Data Stores Intern, Business Operations</h3>
+<p style="font-size:14px;line-height:1.55">Three production Python pipelines on Zendesk APIs into PostgreSQL; matched about 92% of tickets to a product; dashboards for Business Operations and Support.</p>
+</div>
+</div>
 
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-head">
-            <div>
-              <div class="tl-company">E2 Consulting Engineers, Inc. · Client: SDG&amp;E</div>
-              <div class="tl-role">Data Analyst, Resource Forecasting</div>
-            </div>
-            <div class="tl-date">Jun 2021 – Mar 2022 · San Diego, CA</div>
-          </div>
-          <p class="tl-context">Gave Resource Forecasting leadership and project coordinators visibility into capital jobs and crew capacity, from design through pre-construction.</p>
-          <ul class="tl-bullets">
-            <li>Built crew-allocation analytics for capital jobs from design through pre-construction, bringing Smartsheet and enterprise data into Power BI for project coordinators.</li>
-            <li>Set up and managed the Power BI on-premises data gateway connecting on-premises sources to cloud reports.</li>
-          </ul>
-          <div class="tl-tech">
-            <span class="tp">Power BI</span><span class="tp">Smartsheet</span><span class="tp">Data Visualization</span>
-          </div>
-        </div>
-      </div>
+<div style="display:flex;flex-wrap:wrap;gap:8px 32px;padding:22px 0;border-bottom:1px solid #E2E8F0">
+<div style="flex:0 0 200px;font-size:14px;color:#64748B">2011 – 2015</div>
+<div style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:6px">
+<h3 style="font-size:19px">Earlier roles</h3>
+<p style="font-size:14px;line-height:1.55">Ankur Yuva Chetna Shivir, Senior BI Analyst (first reporting system, 50+ reports automated) · derivIT Solutions, Technical Consultant · Tata Consultancy Services, Business / Data Analyst (credit-risk model, data warehouse).</p>
+</div>
+</div>
 
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-head">
-            <div>
-              <div class="tl-company">Spear Education</div>
-              <div class="tl-role">Business Data Analyst</div>
-            </div>
-            <div class="tl-date">Nov 2017 – May 2020 · Phoenix, AZ</div>
-          </div>
-          <p class="tl-context">Finance, sales and customer analytics for a subscription continuing-education company with five membership tiers.</p>
-          <ul class="tl-bullets">
-            <li>Defined and built the KPIs Finance and Sales ran on: new business and customer success for every tier, in counts and revenue, against both the board target and a stretch sales target, with retention adjusted for upgrades and downgrades.</li>
-            <li>Automated attendee profiling for about 90 events a year, cutting prep from 2.5–3 hours an event to under a minute, and added a forecast-vs-actual post-mortem so Sales could see which events converted.</li>
-            <li>Traced a revenue loss to a defect in an upstream system and worked with the data team to fix it, protecting about $1M in revenue.</li>
-            <li>Analyzed product-usage behavior and recommended go-to-market changes to Sales and Marketing.</li>
-            <li>Moved critical reports to Tableau Server, automated upstream data collection with Tableau Prep, and trained stakeholders on the reporting.</li>
-          </ul>
-          <div class="tl-tech">
-            <span class="tp">SQL</span><span class="tp">Amazon Redshift</span><span class="tp">Tableau</span><span class="tp">Subscription Metrics</span><span class="tp">NetSuite</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-head">
-            <div>
-              <div class="tl-company">Rackspace (ObjectRocket)</div>
-              <div class="tl-role">Data Stores Intern, Business Operations</div>
-            </div>
-            <div class="tl-date">May 2016 – Aug 2016 · Austin, TX</div>
-          </div>
-          <ul class="tl-bullets">
-            <li>Built three production Python clients (backfill, daily, weekly) on four Zendesk APIs into a PostgreSQL schema, measuring support burden for MongoDB, Redis and Elasticsearch.</li>
-            <li>Matched about 92% of tickets to a product with rule-based parsing, and reported the rest openly instead of guessing.</li>
-            <li>Built Chartio dashboards used by Business Operations and Support: resolution time adjusted for Zendesk's auto-close, effort per ticket, ticket-type and priority mix, and the share created by automated alerts.</li>
-          </ul>
-          <div class="tl-tech">
-            <span class="tp">Python</span><span class="tp">PostgreSQL</span><span class="tp">APIs</span><span class="tp">Chartio</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-head">
-            <div>
-              <div class="tl-company">Ankur Yuva Chetna Shivir</div>
-              <div class="tl-role">Senior Business Intelligence Analyst</div>
-            </div>
-            <div class="tl-date">Nov 2013 – Apr 2015 · New Delhi, India</div>
-          </div>
-          <ul class="tl-bullets">
-            <li>Built the non-profit's first reporting system for girls' education and rural health programs, automating 50+ reports and saving about 20 hours a week.</li>
-            <li>Built statistical models to target education and health funding, and presented the findings to senior management.</li>
-          </ul>
-          <div class="tl-tech">
-            <span class="tp">Tableau</span><span class="tp">Python</span><span class="tp">Statistical Modeling</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-head">
-            <div>
-              <div class="tl-company">derivIT Solutions</div>
-              <div class="tl-role">Technical Consultant</div>
-            </div>
-            <div class="tl-date">Jul 2013 – Oct 2013 · Tianjin, China</div>
-          </div>
-          <ul class="tl-bullets">
-            <li>SQL and Tableau analysis that grew the client's pipeline of potential customers by 10%.</li>
-            <li>Trained and onboarded 10 junior analysts on Tableau.</li>
-          </ul>
-          <div class="tl-tech">
-            <span class="tp">SQL</span><span class="tp">Tableau</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-dot"></div>
-        <div class="tl-card">
-          <div class="tl-head">
-            <div>
-              <div class="tl-company">Tata Consultancy Services (TCS)</div>
-              <div class="tl-role">Business Analyst / Data Analyst</div>
-            </div>
-            <div class="tl-date">Jul 2011 – Jun 2013 · Bangalore, India</div>
-          </div>
-          <ul class="tl-bullets">
-            <li>Built a logistic-regression credit-risk model on demographic and financial data to predict loan default.</li>
-            <li>Designed the SQL Server data warehouse (snowflake schema) behind enterprise Tableau reporting.</li>
-            <li>Ran requirements sessions and the full QA cycle, from test design through UAT, for enterprise implementations.</li>
-          </ul>
-          <div class="tl-tech">
-            <span class="tp">SQL Server</span><span class="tp">Tableau</span><span class="tp">Regression</span><span class="tp">Data Warehousing</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-<!-- PROJECTS -->
-<section id="projects" class="section">
-  <div class="container">
-    <div class="fade-in">
-      <div class="section-label">Selected Work</div>
-      <h2 class="section-title">Case <span>Studies</span></h2>
-      <p class="section-subtitle">Work for real teams, with client figures rounded, plus one applied-AI side project.</p>
-    </div>
-    <div class="proj-grid">
-
-      <!-- Featured: GridPulse -->
-      <div class="proj-card feat fade-in">
-        <div class="proj-icon">🤖</div>
-        <div class="proj-body">
-          <div class="proj-head">
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-              <span class="badge cyan">AI · Voice · Data</span>
-              <span class="badge green">● Live on GitHub</span>
-            </div>
-          </div>
-          <div class="proj-name">GridPulse — AI Voice Support System</div>
-          <div class="proj-desc">
-            End-to-end voice-first AI support system for utility customers. An ElevenLabs conversational agent routes calls through n8n orchestration workflows to a PostgreSQL OLTP database for account queries and a pgvector RAG engine for SOPs, FAQs, and policies ingested from Google Drive. Features 2-factor customer auth, intent classification, auto-escalation, and full session audit logging via medallion data architecture.
-          </div>
-          <div class="proj-metrics">
-            <div><div class="pm-val">pgvector</div><div class="pm-lbl">Semantic Search</div></div>
-            <div><div class="pm-val">6</div><div class="pm-lbl">n8n Workflows</div></div>
-            <div><div class="pm-val">0.75+</div><div class="pm-lbl">Similarity Threshold</div></div>
-          </div>
-          <div class="proj-stack">
-            <span class="tag c">ElevenLabs</span><span class="tag c">n8n Cloud</span><span class="tag c">PostgreSQL</span>
-            <span class="tag c">pgvector</span><span class="tag c">Amazon RDS</span><span class="tag g">OpenAI Embeddings</span>
-            <span class="tag">GitHub Actions</span><span class="tag">Google Drive RAG</span>
-          </div>
-          <a href="https://github.com/rohit-puri89/gridpulse-voice-agent" target="_blank" class="proj-gh-link">
-            <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-            github.com/rohit-puri89/gridpulse-voice-agent
-          </a>
-        </div>
-      </div>
-
-      <!-- Case study: Dispatch Suite -->
-      <div class="proj-card fade-in">
-        <div class="proj-head">
-          <div class="proj-icon" style="background:linear-gradient(135deg,#6366f1,#a78bfa)">📊</div>
-          <span class="badge">Operations · BI</span>
-        </div>
-        <div class="proj-name">Schedule &amp; Dispatch Operations Analytics Suite</div>
-        <div class="proj-desc">
-          <p class="cs-row"><span class="cs-lbl">Problem</span>Since 2018, supervisors had no view of how 6,000–7,000 jobs a month were spread across schedulers, dispatchers and districts.</p>
-          <p class="cs-row"><span class="cs-lbl">Built</span>Five Power BI dashboards split current vs. historical and job vs. team, on a work-order event log rolled up to one row per job, with one agreed set of lifecycle KPIs.</p>
-          <p class="cs-row"><span class="cs-lbl">Result</span>Now the supervisors' tool for staffing, overtime and resource allocation. It showed about 1 in 3 jobs is rescheduled at least once.</p>
-        </div>
-        <div class="proj-metrics">
-          <div><div class="pm-val">5</div><div class="pm-lbl">Dashboards</div></div>
-          <div><div class="pm-val">6–7K</div><div class="pm-lbl">Jobs a Month</div></div>
-          <div><div class="pm-val">1 in 3</div><div class="pm-lbl">Jobs Rescheduled</div></div>
-        </div>
-        <div class="proj-stack">
-          <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Data Modeling</span><span class="tag">KPI Design</span>
-        </div>
-      </div>
-
-      <!-- Case study: Field Revisits to Prerequisites -->
-      <div class="proj-card fade-in">
-        <div class="proj-head">
-          <div class="proj-icon" style="background:linear-gradient(135deg,#10b981,#06b6d4)">🔍</div>
-          <span class="badge green">Applied AI · Operations</span>
-        </div>
-        <div class="proj-name">Field Revisits → Prerequisites</div>
-        <div class="proj-desc">
-          <p class="cs-row"><span class="cs-lbl">Problem</span>About 12,000 field visits needed a return trip, and the real reasons sat in crew members' free-text notes.</p>
-          <p class="cs-row"><span class="cs-lbl">Built</span>Production analytics on LLM-classified reasons, reported as a share of revisits, then a Prerequisites dashboard that flags jobs that aren't ready before a crew is sent.</p>
-          <p class="cs-row"><span class="cs-lbl">Result</span>Used in director and VP reviews. Traffic-control availability showed up on about 1 in 4 revisits and became the first thing to fix upstream.</p>
-        </div>
-        <div class="proj-metrics">
-          <div><div class="pm-val">~12K</div><div class="pm-lbl">Revisits Analyzed</div></div>
-          <div><div class="pm-val">1 in 4</div><div class="pm-lbl">Traced to One Cause</div></div>
-        </div>
-        <div class="proj-stack">
-          <span class="tag g">AWS Athena</span><span class="tag g">Power BI</span><span class="tag g">LLM Text Analytics</span><span class="tag g">SQL</span>
-        </div>
-      </div>
-
-      <!-- Case study: Prearranged Work -->
-      <div class="proj-card fade-in">
-        <div class="proj-head">
-          <div class="proj-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">⚡</div>
-          <span class="badge" style="color:#f59e0b;background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.2)">Continuity · Speed</span>
-        </div>
-        <div class="proj-name">Prearranged Work: Two-Week Replacement</div>
-        <div class="proj-desc">
-          <p class="cs-row"><span class="cs-lbl">Problem</span>A retired InfoPath app took down crew coordination across 15 districts and 8 workgroups, at 100–120 requests a week.</p>
-          <p class="cs-row"><span class="cs-lbl">Built</span>As sole developer, a Smartsheet replacement: the data model and first form within a day, the full build in a week, tested end to end with dispatchers.</p>
-          <p class="cs-row"><span class="cs-lbl">Result</span>Live in two weeks across every district. Recognized with a client leadership award.</p>
-        </div>
-        <div class="proj-metrics">
-          <div><div class="pm-val">2 wks</div><div class="pm-lbl">To Go Live</div></div>
-          <div><div class="pm-val">15</div><div class="pm-lbl">Districts</div></div>
-          <div><div class="pm-val">100+</div><div class="pm-lbl">Requests a Week</div></div>
-        </div>
-        <div class="proj-stack">
-          <span class="tag">Smartsheet</span><span class="tag">Workflows &amp; Alerts</span><span class="tag">Process Design</span>
-        </div>
-      </div>
-
-      <!-- Case study: CAP -->
-      <div class="proj-card fade-in">
-        <div class="proj-head">
-          <div class="proj-icon" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)">🗂</div>
-          <span class="badge cyan">Power Platform · Data</span>
-        </div>
-        <div class="proj-name">Crew Allocation System of Record</div>
-        <div class="proj-desc">
-          <p class="cs-row"><span class="cs-lbl">Problem</span>Every month, coordinators hand-copied capital jobs from 10 Smartsheets into a Google Sheet with a different structure, then ran the crew-allocation meeting off it.</p>
-          <p class="cs-row"><span class="cs-lbl">Built</span>As sole developer: Dataverse as the system of record, staging and transformation dataflows keyed on job ID, a Power Apps editor inside Power BI, and DEV/PROD deployment through solutions.</p>
-          <p class="cs-row"><span class="cs-lbl">Result</span>The Google Sheet was retired, and coordinators assigned crews live in the meeting with no duplicate loads.</p>
-        </div>
-        <div class="proj-metrics">
-          <div><div class="pm-val">10</div><div class="pm-lbl">Intake Sheets</div></div>
-          <div><div class="pm-val">~2 mo</div><div class="pm-lbl">POC to Go-Live</div></div>
-        </div>
-        <div class="proj-stack">
-          <span class="tag c">Dataverse</span><span class="tag c">Power Apps</span><span class="tag c">Power Automate</span><span class="tag c">Dataflows</span>
-        </div>
-      </div>
-
-      <!-- Case study: Spear -->
-      <div class="proj-card wide fade-in">
-        <div class="proj-head">
-          <div class="proj-icon" style="background:linear-gradient(135deg,#a78bfa,#06b6d4)">📈</div>
-          <span class="badge">Subscription · Sales Analytics</span>
-        </div>
-        <div class="proj-name">Subscription KPIs &amp; Event Conversion (Spear Education)</div>
-        <div class="proj-desc">
-          <p class="cs-row"><span class="cs-lbl">Problem</span>Members moved up and down five membership tiers, which made "are we keeping customers?" hard to answer. About 90 sales events a year each needed hours of manual attendee prep.</p>
-          <p class="cs-row"><span class="cs-lbl">Built</span>The KPI set Finance and Sales ran on, in counts and revenue for every tier, with retention adjusted for upgrades and downgrades. Automated attendee profiling, plus a forecast-vs-actual post-mortem after each event.</p>
-          <p class="cs-row"><span class="cs-lbl">Result</span>One version of bookings and retention against both the board and sales targets. Event prep fell from 2.5–3 hours to under a minute.</p>
-        </div>
-        <div class="proj-metrics">
-          <div><div class="pm-val">5</div><div class="pm-lbl">Membership Tiers</div></div>
-          <div><div class="pm-val">~90</div><div class="pm-lbl">Events a Year</div></div>
-          <div><div class="pm-val">&lt;1 min</div><div class="pm-lbl">Prep per Event</div></div>
-        </div>
-        <div class="proj-stack">
-          <span class="tag">SQL</span><span class="tag">Amazon Redshift</span><span class="tag">Tableau</span><span class="tag">NetSuite</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
+</div>
+</div>
 </section>
 
-<!-- CERTIFICATIONS -->
-<section id="certifications" class="section">
-  <div class="container">
-    <div class="fade-in">
-      <div class="section-label">Credentials</div>
-      <h2 class="section-title">Certifications &amp; <span>Awards</span></h2>
-    </div>
-    <div class="certs-grid fade-in">
-      <div class="cert-card"><div class="cert-ico">📊</div><div><div class="cert-name">Tableau Analyst</div><div class="cert-iss">Tableau / Salesforce</div></div></div>
-      <div class="cert-card"><div class="cert-ico">🔧</div><div><div class="cert-name">Master Course in Tableau Prep</div><div class="cert-iss">Tableau · 2018</div></div></div>
-      <div class="cert-card"><div class="cert-ico">📐</div><div><div class="cert-name">Advanced DAX for Power BI</div><div class="cert-iss">Microsoft</div></div></div>
-      <div class="cert-card"><div class="cert-ico">📈</div><div><div class="cert-name">Google Analytics</div><div class="cert-iss">Google</div></div></div>
-      <div class="cert-card"><div class="cert-ico">🔬</div><div><div class="cert-name">Intermediate R</div><div class="cert-iss">DataCamp</div></div></div>
-      <div class="cert-card"><div class="cert-ico">🤖</div><div><div class="cert-name">AI Builder: Agents, Voice Agents &amp; Automations in n8n</div><div class="cert-iss">Udemy · Ed Donner</div></div></div>
-          </div>
-    <div class="awards-row fade-in">
-      <div class="award">🏆 Client Leadership Award — SDG&amp;E</div>
-      <div class="award">🏅 ILP Kudos — TCS</div>
-      <div class="award">💎 TCS Gems Award</div>
-      <div class="award">🎓 First Class With Distinction</div>
-      <div class="award">🌟 Certificate of Recognition</div>
-      <div class="award">📚 Scholar with Recognition</div>
-    </div>
-  </div>
+<section id="skills" class="wrap" style="padding-top:72px;padding-bottom:72px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div class="eyebrow">Toolkit</div>
+<h2 style="font-size:36px">Skills</h2>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px 40px;font-size:14px;line-height:1.6">
+<div><h3 style="font-size:16px;margin-bottom:6px">Analytics &amp; metrics</h3><p>KPI design, operations analytics, root cause analysis, forecasting, segmentation, funnel and conversion, regression</p></div>
+<div><h3 style="font-size:16px;margin-bottom:6px">Data &amp; cloud</h3><p>SQL, PostgreSQL, Amazon Redshift, AWS Athena, SQL Server, Dataverse, Azure</p></div>
+<div><h3 style="font-size:16px;margin-bottom:6px">Programming</h3><p>Python (pandas, NumPy, scikit-learn), R, DAX, Power Query</p></div>
+<div><h3 style="font-size:16px;margin-bottom:6px">BI &amp; visualization</h3><p>Power BI, Tableau, Tableau Prep, data storytelling for leadership</p></div>
+<div><h3 style="font-size:16px;margin-bottom:6px">Power Platform &amp; workflow</h3><p>Power Apps, Power Automate, dataflows, solutions (DEV → PROD), SharePoint, Smartsheet</p></div>
+<div><h3 style="font-size:16px;margin-bottom:6px">Applied AI</h3><p>Analytics on LLM-classified text, RAG, pgvector, OpenAI, ElevenLabs, n8n</p></div>
+</div>
 </section>
 
-<!-- EDUCATION -->
-<section id="education" class="section">
-  <div class="container">
-    <div class="fade-in">
-      <div class="section-label">Academic Background</div>
-      <h2 class="section-title">My <span>Education</span></h2>
-    </div>
-    <div class="edu-grid fade-in">
-      <div class="edu-card">
-        <div style="font-size:34px;margin-bottom:16px">🎓</div>
-        <div class="edu-deg">Master of Science</div>
-        <div class="edu-field">Information Technology &amp; Management</div>
-        <div class="edu-school">Naveen Jindal School of Management, UT Dallas</div>
-        <div class="edu-yr">2015 – May 2017 · Richardson, TX</div>
-      </div>
-      <div class="edu-card">
-        <div style="font-size:34px;margin-bottom:16px">🎓</div>
-        <div class="edu-deg">Bachelor of Engineering</div>
-        <div class="edu-field">Information Science</div>
-        <div class="edu-school">PES Institute of Technology, Bangalore</div>
-        <div class="edu-yr">2007 – 2011 · First Class With Distinction</div>
-      </div>
-    </div>
-  </div>
+<section id="recs" style="background:#F8FAFC;border-top:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0">
+<div class="wrap" style="padding-top:72px;padding-bottom:72px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px">
+<div style="display:flex;flex-direction:column;gap:8px"><div class="eyebrow">What colleagues say</div><h2 style="font-size:36px">Recommendations</h2></div>
+<a href="https://www.linkedin.com/in/rohitpuri1989/details/recommendations/" target="_blank" rel="noopener" style="font-size:14px;font-weight:600;min-height:44px;display:inline-flex;align-items:center">All 8 on LinkedIn →</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px">
+<figure class="card" style="margin:0">
+<blockquote style="margin:0;font-size:15px;line-height:1.6;color:#0B1220">"Rohit is a fantastic person to generate solutions for complex problems! We worked together briefly at SDG&amp;E under separate contracting agencies and he was a fantastic, friendly, and talented person."</blockquote>
+<figcaption style="font-size:13px"><strong style="color:#0B1220">Corey France</strong><br>Worked with Rohit at SDG&amp;E, 2026</figcaption>
+</figure>
+<figure class="card" style="margin:0">
+<blockquote style="margin:0;font-size:15px;line-height:1.6;color:#0B1220">"One of his key accomplishments at Spear was managing the daily and weekly sales metrics and KPIs and providing it to senior leadership on a regular cadence along with analysis."</blockquote>
+<figcaption style="font-size:13px"><strong style="color:#0B1220">Evan Thomas</strong><br>Director, Finance · Spear Education</figcaption>
+</figure>
+<figure class="card" style="margin:0">
+<blockquote style="margin:0;font-size:15px;line-height:1.6;color:#0B1220">"Rohit was able to identify some inconsistencies we had with the data sets we were using. This greatly improved our reporting and we began implementing his ideas into our daily outputs."</blockquote>
+<figcaption style="font-size:13px"><strong style="color:#0B1220">Ricky Lawson</strong><br>Rackspace (ObjectRocket)</figcaption>
+</figure>
+</div>
+</div>
 </section>
 
-<!-- RECOMMENDATIONS -->
-<section id="recommendations" class="section">
-  <div class="container">
-    <div class="fade-in">
-      <div class="section-label">Social Proof</div>
-      <h2 class="section-title">LinkedIn <span>Recommendations</span></h2>
-      <p class="section-subtitle">What colleagues and mentors have to say about working with me.</p>
-    </div>
-    <div class="recs-grid">
-
-      <div class="rec-card fade-in">
-        <div class="rec-stars">⭐⭐⭐⭐⭐</div>
-        <p class="rec-text">
-          "Rohit is a fantastic person to generate solutions for complex problems! We worked together briefly at SDG&amp;E under separate contracting agencies and he was a fantastic, friendly, and talented person."
-        </p>
-        <div class="rec-author">Corey France</div>
-        <div class="rec-title">Data Professional · Worked with Rohit on the same team</div>
-        <div class="rec-org">SDG&amp;E · 2026</div>
-      </div>
-
-      <div class="rec-card fade-in">
-        <div class="rec-stars">⭐⭐⭐⭐⭐</div>
-        <p class="rec-text">
-          "I have worked with Rohit for 2 years and came to rely on his professionalism, expertise and willingness to assist whatever the project required. Rohit is a solid and insightful BI and Data Analyst with sharp organizational skills, adept in executing complex, high-priority strategic initiatives offering careful attention to detail, and an ability to work with speed and accuracy. I know he will be a valuable asset to any organization."
-        </p>
-        <div class="rec-author">Rick Strolic</div>
-        <div class="rec-title">Financial Planning and Analysis Manager (Generations Healthcare)</div>
-        <div class="rec-org">Spear Education</div>
-      </div>
-
-      <div class="rec-card fade-in">
-        <div class="rec-stars">⭐⭐⭐⭐⭐</div>
-        <p class="rec-text">
-          "Rohit consistently provides high quality analysis on both operational and financial metrics. He's a top performer with any detail. One of his key accomplishments at Spear was managing the daily and weekly sales metrics and KPIs and providing it to senior leadership on a regular cadence along with analysis."
-        </p>
-        <div class="rec-author">Evan Thomas</div>
-        <div class="rec-title">Director, Finance (Verra Mobility)</div>
-        <div class="rec-org">Spear Education</div>
-      </div>
-
-      <div class="rec-card fade-in">
-        <div class="rec-stars">⭐⭐⭐⭐⭐</div>
-        <p class="rec-text">
-          "I have had the distinct pleasure of working with Rohit for almost a year. He is a highly skilled and motivated individual who excels at accomplishing complex tasks to the satisfaction of all stakeholders. Rohit has been responsible for developing and maintaining the financial data for Spear Education, in addition to performance analyses, KPI development, and ad hoc reporting initiatives. Rohit always delivers the best product he can for our executive team, and he is a true joy to have in the office. I can highly recommend Rohit Puri for any company."
-        </p>
-        <div class="rec-author">Dr. Jacob Decker</div>
-        <div class="rec-title">Business Intelligence Manager (Discover)</div>
-        <div class="rec-org">Spear Education</div>
-      </div>
-
-      <div class="rec-card fade-in">
-        <div class="rec-stars">⭐⭐⭐⭐⭐</div>
-        <p class="rec-text">
-          "Rohit is a motivated, hardworking individual. During his internship at ObjectRocket, he not only worked on tasked projects but was willing to go above and beyond and work on related projects. I found him resourceful, detail oriented and motivated to learn. I will highly recommend Rohit for any position being considered."
-        </p>
-        <div class="rec-author">Gayathri Veale</div>
-        <div class="rec-title">Staff Site Reliability Engineer (Indeed)</div>
-        <div class="rec-org">Rackspace</div>
-      </div>
-
-      <div class="rec-card fade-in">
-        <div class="rec-stars">⭐⭐⭐⭐⭐</div>
-        <p class="rec-text">
-          "It was a pleasure working with Rohit while he interned at ObjectRocket in 2016. During this time, we worked together on multiple projects related to churn reporting. Rohit was able to identify some inconsistencies we had with the data sets we were using. This greatly improved our reporting and we began implementing his ideas into our daily outputs. Our whole churn reporting system would not be the same without him joining us last year. I highly recommend Rohit to anyone looking for a hard worker, who is detailed oriented and is ready to take on any challenge presented to him."
-        </p>
-        <div class="rec-author">Ricky Lawson</div>
-        <div class="rec-title">AI Workforce Specialist (Microsoft)</div>
-        <div class="rec-org">Rackspace</div>
-      </div>
-
-      <div class="rec-card fade-in">
-        <div class="rec-stars">⭐⭐⭐⭐⭐</div>
-        <p class="rec-text">
-          "Rohit was in my team and I always remember him for his analytic skills. He is passionate in business analytics and perform his tasks with highest level of commitment. I strongly recommend him for his subject matter expertise and analysis. All the best Rohit."
-        </p>
-        <div class="rec-author">Venkatesh Balasubramanian</div>
-        <div class="rec-title">Director (Julius Baer)</div>
-        <div class="rec-org">Tata Consultancy Services</div>
-      </div>
-
-      <div class="rec-card fade-in">
-        <div class="rec-stars">⭐⭐⭐⭐⭐</div>
-        <p class="rec-text">
-          "Enthusiastic, quick learner, hard worker are the three qualities that comes to my mind when I think about Rohit. When Rohit joined my team, he did not have experience on Murex or capital markets. But he was able to learn quickly and started contributing to the team within very short period. He has good interpersonal skills. The quality I liked about him most is to learn things quickly and simultaneously put the knowledge into practice. Rohit would be a good asset to any team."
-        </p>
-        <div class="rec-author">Arunsen Dubba</div>
-        <div class="rec-title">Director (ADTEC B.V)</div>
-        <div class="rec-org">Tata Consultancy Services</div>
-      </div>
-
-    </div>
-  </div>
+<section class="wrap" style="padding-top:56px;padding-bottom:56px;display:flex;flex-wrap:wrap;gap:40px">
+<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:12px">
+<div class="eyebrow">Education</div>
+<p style="font-size:15px;line-height:1.6"><strong style="color:#0B1220">MS, Information Technology &amp; Management</strong> (Business Intelligence &amp; Analytics)<br>The University of Texas at Dallas, 2017</p>
+<p style="font-size:15px;line-height:1.6"><strong style="color:#0B1220">BE, Information Science &amp; Engineering</strong><br>PES Institute of Technology, Bangalore, 2011 · First Class with Distinction</p>
+</div>
+<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:12px">
+<div class="eyebrow">Certifications &amp; awards</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<span class="chip">AI Builder: Agents &amp; Voice Agents in n8n (Udemy)</span><span class="chip">Tableau Analyst</span><span class="chip">Advanced DAX for Power BI</span><span class="chip">Tableau Prep</span><span class="chip">Google Analytics</span><span class="chip">Intermediate R</span><span class="chip" style="background:#FDF0E6;color:#8A3B0B">Client leadership award, SDG&amp;E</span><span class="chip" style="background:#FDF0E6;color:#8A3B0B">TCS Gems Award</span>
+</div>
+</div>
 </section>
 
-<!-- CONTACT -->
-<section id="contact" class="section">
-  <div class="container">
-    <div class="fade-in">
-      <div class="section-label">Get In Touch</div>
-      <h2 class="section-title">Let's <span>Connect</span></h2>
-      <p class="section-subtitle">Open to Staff and Senior roles in analytics, data science and analytics engineering. Always happy to talk metrics, data products and applied AI.</p>
-    </div>
-    <div class="contact-grid fade-in">
-      <div>
-        <div class="contact-item">
-          <div class="ci-icon">✉️</div>
-          <div><div class="ci-lbl">Email</div><a href="mailto:rohit.puri89@outlook.com" class="ci-val">rohit.puri89@outlook.com</a></div>
-        </div>
-        <div class="contact-item">
-          <div class="ci-icon">🔗</div>
-          <div><div class="ci-lbl">LinkedIn</div><a href="https://www.linkedin.com/in/rohitpuri1989" target="_blank" rel="noopener" class="ci-val">linkedin.com/in/rohitpuri1989</a></div>
-        </div>
-        <div class="contact-item">
-          <div class="ci-icon">💻</div>
-          <div><div class="ci-lbl">GitHub</div><a href="https://github.com/rohit-puri89" target="_blank" rel="noopener" class="ci-val">github.com/rohit-puri89</a></div>
-        </div>
-        <div class="contact-item">
-          <div class="ci-icon">📍</div>
-          <div><div class="ci-lbl">Location</div><div class="ci-val">San Diego, California, USA</div></div>
-        </div>
-      </div>
-      <div class="contact-form">
-        <form id="contact-form" onsubmit="handleForm(event)">
-          <div class="form-group">
-            <label class="form-label" for="contact-name">Your Name</label>
-            <input id="contact-name" name="name" type="text" class="form-input" placeholder="Jane Smith" required />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="contact-email">Email Address</label>
-            <input id="contact-email" name="email" type="email" class="form-input" placeholder="jane@company.com" required />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="contact-subject">Subject</label>
-            <input id="contact-subject" name="subject" type="text" class="form-input" placeholder="Opportunity / Collaboration" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="contact-message">Message</label>
-            <textarea id="contact-message" name="message" class="form-textarea" placeholder="Tell me about the role or project..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary" id="submit-btn" style="width:100%;justify-content:center">
-            Send Message
-            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          </button>
-          <div id="form-ok" style="display:none;text-align:center;color:var(--green);margin-top:16px;font-family:var(--mono);font-size:13px">✓ Message sent! I'll get back to you soon.</div>
-          <div id="form-err" style="display:none;text-align:center;color:#f87171;margin-top:16px;font-family:var(--mono);font-size:13px">✗ Something went wrong. Please email me directly.</div>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="container foot-inner">
-    <div class="foot-copy">Designed &amp; built by <span>Rohit Puri</span> · San Diego, CA · <span id="footer-year">2026</span></div>
-    <div class="socials">
-      <a href="mailto:rohit.puri89@outlook.com" class="soc" title="Email">@</a>
-      <a href="https://www.linkedin.com/in/rohitpuri1989" target="_blank" rel="noopener" class="soc" title="LinkedIn">in</a>
-      <a href="https://github.com/rohit-puri89" target="_blank" rel="noopener" class="soc" title="GitHub">gh</a>
-    </div>
-  </div>
+<footer id="contact" style="background:#0B1220;color:#CBD5E1">
+<div class="wrap" style="padding-top:64px;padding-bottom:64px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between">
+<div style="flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<h2 style="font-size:32px;color:#fff">Let's talk about your data problems.</h2>
+<p style="font-size:16px;line-height:1.6">Open to Staff and Senior roles in analytics, data science and analytics engineering.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a href="mailto:rohit.puri89@outlook.com" class="btn" style="background:#fff;color:#0B1220">rohit.puri89@outlook.com</a>
+<a href="https://www.linkedin.com/in/rohitpuri1989" target="_blank" rel="noopener" class="btn" style="border:1px solid #334155;color:#fff">LinkedIn</a>
+<a href="https://github.com/rohit-puri89" target="_blank" rel="noopener" class="btn" style="border:1px solid #334155;color:#fff">GitHub</a>
+</div>
+</div>
 </footer>
+
+</div>
 
 <!-- DIGITAL TWIN WIDGET -->
 <button id="dt-btn" onclick="toggleDT()" aria-label="Open chat with Rohit's Digital Twin" title="Chat with Rohit's Digital Twin">
-  🤖
+  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
   <span class="dt-notif" aria-hidden="true"></span>
 </button>
 
@@ -1154,7 +362,7 @@
     <div class="dt-avatar" aria-hidden="true">RP</div>
     <div class="dt-head-info">
       <div class="dt-head-name" id="dt-head-name">Rohit Puri · Digital Twin</div>
-      <div class="dt-head-sub">AI Assistant · Powered by Nvidia Nemotron</div>
+      <div class="dt-head-sub">AI assistant · answers from my portfolio</div>
       <div class="dt-head-status">Online · Ready to chat</div>
     </div>
     <button class="dt-clear" id="dt-clear" onclick="clearDT()" title="Clear conversation" aria-label="Clear conversation">↺</button>
@@ -1180,159 +388,6 @@
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12/lib/typed.min.js" integrity="sha384-NMn9+T8zIKnDUstqb5le7vdLNSyAgSU9DtEPT/b7ks9NJQpPk4Dc9b1tI8oyzimc" crossorigin="anonymous"></script>
-<script>
-  /* TYPED.JS */
-  new Typed('#typed', {
-    strings: [
-      'Senior Analytics Lead',
-      'Business, Product &amp; Operations Analytics',
-      'Metrics, Data Products &amp; Workflow Tools',
-      'SQL · Python · Power BI · Tableau · Power Platform',
-      'Applied AI for Analytics',
-    ],
-    typeSpeed: 48,
-    backSpeed: 28,
-    backDelay: 2200,
-    loop: true,
-    cursorChar: '|',
-  });
-
-  /* NAVBAR SCROLL */
-  const nav = document.getElementById('navbar');
-  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20));
-
-  /* CANVAS PARTICLES */
-  const canvas = document.getElementById('canvas-bg');
-  const ctx = canvas.getContext('2d');
-  const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
-  resize();
-  window.addEventListener('resize', resize);
-
-  class P {
-    constructor() { this.r(); }
-    r() {
-      this.x = Math.random() * canvas.width;
-      this.y = Math.random() * canvas.height;
-      this.s = Math.random() * 1.4 + 0.3;
-      this.vx = (Math.random() - 0.5) * 0.38;
-      this.vy = (Math.random() - 0.5) * 0.38;
-      this.a = Math.random() * 0.45 + 0.08;
-      this.col = Math.random() > 0.5 ? '#6366f1' : '#06b6d4';
-    }
-    tick() {
-      this.x += this.vx; this.y += this.vy;
-      if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.r();
-    }
-    draw() {
-      ctx.globalAlpha = this.a;
-      ctx.fillStyle = this.col;
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.s, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  const pts = Array.from({ length: 130 }, () => new P());
-
-  function links() {
-    for (let i = 0; i < pts.length; i++) {
-      for (let j = i + 1; j < pts.length; j++) {
-        const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
-        const d = Math.sqrt(dx * dx + dy * dy);
-        if (d < 95) {
-          ctx.globalAlpha = (1 - d / 95) * 0.1;
-          ctx.strokeStyle = '#6366f1';
-          ctx.lineWidth = 0.5;
-          ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
-        }
-      }
-    }
-  }
-
-  let canvasRunning = true;
-
-  (function loop() {
-    if (canvasRunning) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      pts.forEach(p => { p.tick(); p.draw(); });
-      links();
-      ctx.globalAlpha = 1;
-    }
-    requestAnimationFrame(loop);
-  })();
-
-  /* SCROLL FADE IN */
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach((e, i) => {
-      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 70);
-    });
-  }, { threshold: 0.06 });
-  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
-
-  /* HAMBURGER MENU — class-based, closes on link click */
-  const menuBtn = document.getElementById('menu-btn');
-  const navbar  = document.getElementById('navbar');
-  if (menuBtn) {
-    menuBtn.addEventListener('click', () => {
-      const open = navbar.classList.toggle('nav-open');
-      menuBtn.setAttribute('aria-expanded', String(open));
-      menuBtn.textContent = open ? '✕' : '☰';
-    });
-    document.querySelectorAll('.nav-links a').forEach(a => {
-      a.addEventListener('click', () => {
-        navbar.classList.remove('nav-open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        menuBtn.textContent = '☰';
-      });
-    });
-  }
-
-  /* CONTACT FORM — Formspree AJAX */
-  async function handleForm(e) {
-    e.preventDefault();
-    const btn    = document.getElementById('submit-btn');
-    const formOk = document.getElementById('form-ok');
-    const formErr= document.getElementById('form-err');
-    btn.textContent = 'Sending…'; btn.disabled = true;
-    formErr.style.display = 'none';
-    try {
-      const res = await fetch('https://formspree.io/f/xvzljlql', {
-        method: 'POST',
-        body: new FormData(e.target),
-        headers: { 'Accept': 'application/json' }
-      });
-      if (res.ok) {
-        formOk.style.display = 'block';
-        btn.style.display = 'none';
-      } else {
-        throw new Error('non-ok');
-      }
-    } catch {
-      btn.textContent = 'Send Message'; btn.disabled = false;
-      formErr.style.display = 'block';
-    }
-  }
-
-  /* FOOTER YEAR — auto-updates annually */
-  (function () {
-    const el = document.getElementById('footer-year');
-    if (el) el.textContent = new Date().getFullYear();
-  })();
-
-  /* CANVAS — pause when hero is off-screen to save battery */
-  new IntersectionObserver(([e]) => { canvasRunning = e.isIntersecting; }, { threshold: 0.01 })
-    .observe(document.getElementById('hero'));
-
-  /* ACTIVE NAV */
-  const secs = document.querySelectorAll('section[id]');
-  const links2 = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', () => {
-    let cur = '';
-    secs.forEach(s => { if (scrollY >= s.offsetTop - 220) cur = s.id; });
-    links2.forEach(a => { a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--accent)' : ''; });
-  });
-</script>
 
 <script>
 /* ── DIGITAL TWIN ── */
